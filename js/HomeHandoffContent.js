@@ -37,6 +37,17 @@ class HomeHandoffContent {
             { id: 'p_handoff_tasks_1', type: 'p' },
             { id: 'sidebar_next_thread_checklist', type: 'sidebar', kicker: 'Handoff Checklist', title: 'Actionable Next-Thread Checklist' }
           ]
+        },
+        {
+          section: 'wip_comments_and_portal_spa',
+          partLabel: 'Chapter 6 • Work in Progress (Nov 17, 2026)',
+          title: 'WIP Ledger: Unified Inline Comments, Partial Documents, Portal SPA & Next Project Spec',
+          blocks: [
+            { id: 'p_wip_status_1', type: 'p' },
+            { id: 'sidebar_wip_changed_files', type: 'sidebar', kicker: 'Change Manifest', title: 'All Files Modified & Created (Nov 17, 2026)' },
+            { id: 'p_wip_testing_and_audit', type: 'p' },
+            { id: 'sidebar_next_project_hover_comments', type: 'sidebar', kicker: 'Next Major Project', title: 'Universal Hover-Anywhere Inline Comments ("Comment on Anything, Everywhere")' }
+          ]
         }
       ];
     }
@@ -75,17 +86,14 @@ class HomeHandoffContent {
   }
 
   static sidebar_next_thread_checklist() {
-    return [
-      "Active Multi-Step Cleanup & Polish Plan (Nov 2026 — Completed):\n" +
-      "• [Step 1 • Done] Workspace recon saved to `HomeSetup/state/cleanup_recon.json` (60 projects mapped).\n" +
-      "• [Step 2 • Done] Added `OpusSummaries.js` & `HomeSummaries.js` + `summaries-only` sets; removed 15 duplicate `content/*.html` files; modularized `HomeFleetVisualizer.js`.\n" +
-      "• [Step 3 • Done] Refactored `OpusRouterComponent`, `HomeHandoffComponent`, and `HomeDictationStudioComponent` into small (<55 line) methods.\n" +
-      "• [Step 4 • Done] Unified toolbars across `Opus`, `HomeSetup`, and `situation`; auto-rendered chapter summary cards; added 1-tap `📋 Clip Notes` + sub-element excerpt references.\n" +
-      "• [Step 5 • Done] Added `SensitiveContextGate.js` lock/unlock gate (`family` / `poa`) + locked export masking.\n" +
-      "• [Step 6 • Done] Added `SituationSummaries.js`, aligned `CadOriginsContent` valuation ($1.2B–$5.54B+ / $2.3B midpoint), and pruned 9 dead `JobsAndAI` files."
-    ];
-  }
-
+      return [
+        "Active Next-Thread Action Checklist (Updated Nov 17, 2026):\n" +
+        "• [Step 1 • Immediate] Run `RUN: SERVER` to syntax-check the 11 updated files (`Library/PartialDocumentEngine.js`, `LunoLoader.js`, `DocumentReader.js`, `Portal/*`, `Luno/*`) and scan ALL `LunoProjects/*` directories for documentation apps, unlinked `Portal` candidates, and stale duplicate `Comments`/`Notes` files.\n" +
+        "• [Step 2 • Audit & Fix] Test `Portal` front page, `#/composed`, `#/app/<ProjectName>` in-place SPA switching, inline `Comments`, and `Comments Hub` across every `DocumentReader` app (`Portal`, `Opus`, `HomeSetup`, `CadPlan`, `EconomicsOfAutomation`, `QuoraToys`) and custom app (`situation`, `ValuationOfAccudraw`, `accudraw`, `JobsAndAI`, plus newly discovered sibling apps).\n" +
+        "• [Step 3 • Next Project] Implement Universal Hover-Anywhere Inline Comments (`💬` hover indicator -> inline `Comments` expansion on titles, headings, images, captions, and Portal front-page elements) globally through `Library/` and `Comments/`.\n" +
+        "• [Step 4 • Cloud & Deploy] Verify Supabase `'live'` mode parity for inline `Comments` + `threadMeta`, then 1-tap deploy `Library`, `Comments`, `Portal`, `HomeSetup`, `Luno`, and any updated sibling repositories to GitHub Pages."
+      ];
+    }
   static p_handoff_portal_1() {
       const pUrl = typeof HomeHandoffComponent !== 'undefined' ? HomeHandoffComponent.resolveAppUrl('Portal') : '../Portal/index.html';
       const qUrl = typeof HomeHandoffComponent !== 'undefined' ? HomeHandoffComponent.resolveAppUrl('QuoraToys') : '../QuoraToys/index.html';
@@ -103,6 +111,62 @@ class HomeHandoffContent {
         "• Forking Origin: Forked from `BasicsWithDialogBox` (simple dialog-ready shell) and upgraded with `DocumentReader`, `GlowingTooltip`, `SensitiveContextGate`, and `PortalSummaryEngine`.\n" +
         "• Live Summary JSON Generator: `Portal/js/PortalSummaryEngine.js` scans sibling `luno.json` and `*Summaries.js` files to emit `Portal/state/summaries.json`.\n" +
         "• Tone & Privacy Balance: Public front page stays calm, factual, and non-inflammatory; deeper family/POA administrative details reside behind `SensitiveContextGate` (`family` / `poa` / `rob`) and remain inspectable in source."
+      ];
+    }
+
+  static p_wip_status_1() {
+        return [
+          "**Work in Progress Status (Updated Nov 17, 2026):** Major architectural work is now wired and syntax-verified across `Library/`, `Comments/`, `Portal/`, `TouchController/`, `accuCad/`, and sibling apps to unify comments onto `Comments` + `MockServerAPI.getSharedInstance()`, enable 4-level partial documents (`Project → Chapter → Section → Block`), support **Universal Hover-Anywhere Inline Comments**, and synchronize `Portal`'s circular SVG Constellation Ring with the drill-down Tree Prompt Builder.",
+          "**Ready for Live Browser Walkthrough & Deployment:** All 8 core modified `.js` files passed server-side syntax verification (`0` errors). Remaining checks: live browser testing across each app (including inline hover comments on headings, images, captions, and Portal cards, plus Supabase cloud sync parity for `threadMeta`) and 1-tap Pages deployment."
+        ];
+      }
+
+  static sidebar_wip_changed_files() {
+        return [
+          "Files Created or Updated on Nov 17, 2026 (All Core JS Syntax-Verified):\n" +
+          "1. `Library/UniversalCommentsOverlay.js` (NEW, 304 lines):\n" +
+          "   • Hover-anywhere corner `💬` pill on headings, paragraphs, images, captions, cards, list items, and sidebars with deterministic root-relative XPath addressing (`./...`) and automatic inline `Comments` mounting.\n" +
+          "2. `Library/LunoLoader.js` (470 lines):\n" +
+          "   • Auto-loads `UniversalCommentsOverlay.js` in `ensureCommentsLoaded()` and honors `\"universalComments\": true` in `loadApp()`.\n" +
+          "3. `Library/DocumentReader.js` (3,815 lines):\n" +
+          "   • Enabled `UniversalCommentsOverlay` in `init()` and `decorateContainer()`; improved `mountInlineCommentSlot()` for `<li>`, `<img>`, `<figure>`, and flex parents; upgraded `openCommentsHub()` for in-place `Portal` SPA jumping & bulk resolve.\n" +
+          "4. `Comments/luno.json`, `Comments/js/Comments.js`, `CommentThreadView.js`:\n" +
+          "   • Centralized `Comments` on `/Library/` modules and added an auto-disconnecting `ResizeObserver` for inline reflow.\n" +
+          "5. `Portal/Portal.js`, `PortalContentExtractor.js`, `PortalPromptBuilder.js`:\n" +
+          "   • Upgraded the 12-node circular SVG Constellation Ring with live inclusion badges (`SUM/CORE/FULL/PART`) + comment counts (`💬`), click-to-drill-down `PortalPromptBuilder.focusProject()`, and added `Comments`, `accuCad` docs, `TouchController` docs, and `JobsAndAI/GraphicsVideoPage` to the tree.\n" +
+          "6. `accuCad/docs.html`, `TouchController/index.html`, `TouchController/docs.html`, `GameTheoryStory/luno.json`, `Voting/luno.json`, `Community/luno.json`, `DictationExperiment/luno.json`:\n" +
+          "   • Standardized on `LunoLoader.js` and `universalComments`."
+        ];
+      }
+  static p_wip_testing_and_audit() {
+      return [
+        "**What Must Be Audited & Tested Next Across All Sibling Directories:**",
+        "Many sibling directories live under `LunoProjects/`—some already referenced by `Portal` (`Opus`, `HomeSetup`, `CadPlan`, `EconomicsOfAutomation`, `QuoraToys`, `situation`, `ValuationOfAccudraw`, `accudraw`, `JobsAndAI`) and others that use the same documentation system or `DocumentReader` / `CadPlanAardvark` / `CadPlanItemNotes` / `LunoLoader` that may **not yet be referenced in `Portal`** (for example `Comments`, `Voting`, `GameTheoryStory`, `Community`, `TouchController`, `BookmarkletWorkshop`, `LunoParser`, `vibes`, etc.).",
+        "**Mandatory First Action for Incoming AI (`RUN: SERVER` Recon):** Before editing any code, run a `<script data-file=\"RUN: SERVER\" data-action=\"run-server\">` scan across ALL subdirectories of `LunoServer.getWebRootDir()` (`LunoProjects/*`) to: (1) syntax-check all 11 recently updated files in `Library/`, `Portal/`, and `Luno/`; (2) inventory EVERY project that includes `DocumentReader`, `CadPlanAardvark`, `CadPlanItemNotes`, `Comments`, or `*Content.js`/`*Page.js` files; (3) verify whether each app loads `LunoLoader.js`, mounts `Comments` inline properly, has any conflicting CSS/globals when loaded in-place inside `Portal`, and whether it should be registered in `PortalData` and `PortalContentExtractor`; and (4) check for any stale copies of `CadPlanItemNotes.js`, `DocumentReader.js`, or `CadPlanAardvark.js` sitting inside `Comments/js/` or other sibling folders so shared logic stays centralized in `Library/` and `Comments/`."
+      ];
+    }
+
+  static sidebar_next_project_hover_comments() {
+      return [
+        "NEXT MAJOR PROJECT SPEC — Universal Hover-Anywhere Inline Comments (\"Comment on Anything, Everywhere\"):\n" +
+        "• Core Requirement: Comments must work on EVERYTHING across the entire ecosystem—including the Portal Front Page, DocumentReader pages, and all standalone/custom documentation apps (`situation`, `ValuationOfAccudraw`, `accudraw`, `JobsAndAI`, `Comments`, `Voting`, etc.)—even on elements that were NOT explicitly given a `data-block-id` or note button.\n" +
+        "• Targetable Elements: Titles, headings (`h1`, `h2`, `h3`, `h4`), subtitles, paragraphs, images, image captions, list items, table rows, cards, sidebars, and callouts.\n" +
+        "• Quiet Hover-Indicator UX (Zero Visual Clutter):\n" +
+        "  1. When NOT hovered and when no comments exist yet, the page looks 100% clean (no permanent buttons or borders cluttering headings, images, or captions).\n" +
+        "  2. On hover over any semantic element, display a single lightweight floating micro-indicator (e.g. a subtle `💬` pill anchored neatly at the top-right/corner of that hovered element, without shifting page layout or blocking clicks).\n" +
+        "  3. Clicking that hover `💬` pill immediately expands the real `Comments` box **inline directly beneath that element** (NOT a floating modal dialog!) with voice dictation ready.\n" +
+        "  4. Once at least one comment exists on that element, the inline `Comments` thread renders automatically below it on page load (no click needed to read), controlled globally by the `👁️ Comments: On / Off` toggle.\n" +
+        "• Deterministic Element Addressing (Even Without Explicit IDs):\n" +
+        "  - If the element has an explicit `data-block-id` / `data-block` / semantic `id`, key the thread on it (`doc_<dossier>_<page>_<id>`).\n" +
+        "  - Otherwise, generate a deterministic structural locator (stable XPath + tag + short content hash via `CadPlanItemNotes.generateElementLocator()`), store it in `Comments` `threadMeta`, and auto-reattach inline on reload.\n" +
+        "• Global JavaScript Architecture (Zero Per-App Copy-Paste):\n" +
+        "  - Build one shared controller in `Library/` (e.g., `Library/UniversalCommentsOverlay.js` or static `DocumentReader.enableUniversalHoverComments(rootEl, { dossierId, pageId })`).\n" +
+        "  - Auto-enable it inside `DocumentReader.init()`, `DocumentReader.decorateContainer()`, `Portal._renderFrontPageMode()`, and any app booted via `LunoLoader.loadApp()` (or `DomBasics` / `LunoLoader` hook) so EVERY documentation app gets \"hover-to-comment on anything\" automatically with minimal or zero per-app wiring.\n" +
+        "• Things to Check & Fix During Rollout:\n" +
+        "  - Ensure Portal Front Page cards/hero/headings/builder items support hover-to-comment cleanly without conflicting with card click handlers (`e.stopPropagation()`).\n" +
+        "  - Ensure `CommentThreadView` recalculates height cleanly whenever inline comment containers expand inside flex/grid layouts (images/captions/cards) and never clips `CommentNode` action menus.\n" +
+        "  - Ensure Central `Comments Hub` collects, displays, jumps to, and combines comments from ALL targets (both `data-block-id` blocks and arbitrary XPath-addressed headings/images/captions) across every project.\n" +
+        "  - Ensure Supabase `'live'` mode (`ServerAPI.js`) also persists/reads `threadMeta` (or reconstructs `dossierId/pageId/blockId/xpath` from `page_id` + `locator`) so cloud sync matches local mode."
       ];
     }
 }

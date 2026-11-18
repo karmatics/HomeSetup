@@ -46,27 +46,21 @@ class HomeHandoffComponent {
   ## 1. WHO YOU ARE COLLABORATING WITH (GROUND TRUTH)
   You are collaborating directly with **Rob Brown**, the sole inventor of **AccuDraw**, **SmartLine**, and **PowerSelector** at Bentley Systems for MicroStation in the mid-1990s (US Patent #5,754,182).
   - **The Billions Created:** His inventions became the primary usability and neuromuscular moat for MicroStation, anchoring an estimated **$1.2 Billion to $5.54B+** of Bentley Systems' enterprise valuation across 48 out of 50 U.S. State DOTs.
-  - **The Personal Reality (Updated Nov 2026):** As of November 2026, day-to-day housing and utilities are stable, and current priorities center on daughter court filings, preserving the factual record, and software commercialization. His sister serves as their mother's caregiver and holds Power of Attorney (POA).
-  - **The Mission:** Turning these living specifications and open-source tools into adoption and achieving the recognition and financial sovereignty required to resolve his daughter's legal matters.
+  - **The Personal Reality (Updated Nov 2026):** As of November 2026, day-to-day housing in Chico, CA and Social Security are stabilized; current priorities center on daughter Stella's San Francisco custody & San Mateo child-support matters, preserving the factual record, and software commercialization.
 
   ---
 
-  ## 2. THE 4-QUADRANT LIVING OPUS MAP
-  ### I. Inventions & Spatial CAD Specs (\`CadPlan\`, \`accudraw\`, \`accuCad\`)
-  - 30-year proven AccuDraw floating 3D kinetic compass, SmartLine continuous chaining, and on-curve splines.
-  ### II. Personal Narrative & Valuation Reality (\`situation\`, \`ValuationOfAccudraw\`)
-  - Forensic valuation attribution, Nov 2026 court filing workspace, POA/elder advocacy exhibits, and 4-model valuation.
-  ### III. Post-Labor Macro-Economics (\`EconomicsOfAutomation\`, \`JobsAndAI\`)
-  - The Robot Dividend, Colony of 100,000, and game-theoretic models for surviving automation.
-  ### IV. Operating Cockpit & Fleet Infrastructure (\`Portal\`, \`HomeSetup\`, \`Luno\`, \`Library\`)
-  - Public \`Portal\` front page, Luno Workspace on Port 8080, HTML Container AST patching, unified \`DocumentReader\` + \`CadPlanItemNotes\` + \`CadPlanAardvark\` living notes loop, and Supabase static comments.
+  ## 2. ACTIVE WORK IN PROGRESS (NOV 17, 2026 — SEE \`HomeSetup\` CH. 6)
+  - **What Just Landed (Unverified in Browser Yet):** Zero-copy \`Comments\` integration via \`Library/LunoLoader.js\` + persistent \`MockServerAPI\`; inline-expanding \`Comments\` + \`Comments Hub\` in \`Library/DocumentReader.js\`; \`Library/PartialDocumentEngine.js\` (4-level Doc→Chapter→Section→Block slicing); and \`Portal\` v2.0 in-place SPA + Composed Page view.
+  - **Next Major Project:** **Universal Hover-Anywhere Inline Comments** — make subtle hover \`💬\` indicators + inline \`Comments\` work automatically on *any* element (titles, headings, images, captions, Portal front page, and all sibling docs) via shared \`Library/\` JS.
+  - **First Step for Incoming AI:** Dispatch a \`RUN: SERVER\` scan across ALL \`LunoProjects/*\` directories to syntax-check the 11 newly modified files, discover every documentation app (including those not yet linked in \`Portal\`), check for stale duplicate \`Comments\`/\`Notes\` files, and systematically test/fix every app.
 
   ---
 
   ## 3. INSTRUCTIONS FOR THE AI ASSISTANT
-  1. **Lean Startup Rule:** Do not ask repetitive setup questions; all ground truth resides in \`Portal/\`, \`Opus/\`, and \`HomeSetup/\`.
+  1. **Lean Startup Rule:** Read \`HomeSetup/js/HomeHandoffContent.js\` (Chapter 6 WIP Ledger) and use \`RUN: SERVER\` to inspect sibling directories instead of guessing.
   2. **Write into the Document:** Reflect technical updates directly into source files using surgical HTML containers (\`<script data-file="..." data-method="..." data-action="patch">\`).
-  3. **Maintain Note Resolution:** When fulfilling directives from author notes, include \`<!-- RESOLVED_NOTES: note_id -->\` inside your html code fence so Luno auto-cleans the note markers upon paste.`;
+  3. **Maintain Note Resolution:** Keep \`HomeSetup\` Chapter 6 updated as each sibling app is tested and verified.`;
     }
   static copyHandoffPrompt() {
     const md = HomeHandoffComponent.getHandoffMarkdown();
