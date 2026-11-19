@@ -8,49 +8,59 @@ class HomeHandoffContent {
   }
 
   static manifest() {
-      return [
-        {
-          section: 'handoff_deck',
-          partLabel: 'Chapter 6 • State Ledger',
-          title: 'Active Session State & Fresh-Thread Deck',
-          blocks: [
-            { id: 'comp_handoff_deck', type: 'component', component: 'HomeHandoffComponent' },
-            { id: 'p_handoff_intro_1', type: 'p' },
-            { id: 'p_handoff_intro_2', type: 'p' },
-            { id: 'sidebar_thread_hopping_mandate', type: 'sidebar', kicker: 'Thread-Hopping Protocol', title: 'Why The Document Holds Session State' }
-          ]
-        },
-        {
-          section: 'portal_frontpage_plan',
-          partLabel: 'Chapter 6 • Public Front Page',
-          title: 'The Public Front Page Project: Portal',
-          blocks: [
-            { id: 'p_handoff_portal_1', type: 'p' },
-            { id: 'sidebar_portal_fork_spec', type: 'sidebar', kicker: 'Portal Architecture', title: 'Forking Workflow, Summary JSON & Sensitive Layer' }
-          ]
-        },
-        {
-          section: 'next_actions',
-          partLabel: 'Chapter 6 • Action Items',
-          title: 'Immediate Next Engineering Priorities',
-          blocks: [
-            { id: 'p_handoff_tasks_1', type: 'p' },
-            { id: 'sidebar_next_thread_checklist', type: 'sidebar', kicker: 'Handoff Checklist', title: 'Actionable Next-Thread Checklist' }
-          ]
-        },
-        {
-          section: 'wip_comments_and_portal_spa',
-          partLabel: 'Chapter 6 • Work in Progress (Nov 17, 2026)',
-          title: 'WIP Ledger: Unified Inline Comments, Partial Documents, Portal SPA & Next Project Spec',
-          blocks: [
-            { id: 'p_wip_status_1', type: 'p' },
-            { id: 'sidebar_wip_changed_files', type: 'sidebar', kicker: 'Change Manifest', title: 'All Files Modified & Created (Nov 17, 2026)' },
-            { id: 'p_wip_testing_and_audit', type: 'p' },
-            { id: 'sidebar_next_project_hover_comments', type: 'sidebar', kicker: 'Next Major Project', title: 'Universal Hover-Anywhere Inline Comments ("Comment on Anything, Everywhere")' }
-          ]
-        }
-      ];
-    }
+        return [
+          {
+            section: 'handoff_deck',
+            partLabel: 'Chapter 6 • State Ledger',
+            title: 'Active Session State & Fresh-Thread Deck',
+            blocks: [
+              { id: 'comp_handoff_deck', type: 'component', component: 'HomeHandoffComponent' },
+              { id: 'p_handoff_intro_1', type: 'p' },
+              { id: 'p_handoff_intro_2', type: 'p' },
+              { id: 'sidebar_thread_hopping_mandate', type: 'sidebar', kicker: 'Thread-Hopping Protocol', title: 'Why The Document Holds Session State' }
+            ]
+          },
+          {
+            section: 'portal_wonderland_nov18',
+            partLabel: 'Chapter 6 • Portal Wonderland (Nov 18, 2026)',
+            title: 'Portal v1.3 Wonderland: Spatial SVG, Themes, Prompt Cart, Apps Arcade & .GLB AccuDraw Showroom',
+            blocks: [
+              { id: 'p_wonderland_status_1', type: 'p' },
+              { id: 'sidebar_wonderland_files', type: 'sidebar', kicker: 'Portal v1.3 Manifest', title: 'Installed Portal Wonderland Modules & .GLB Assets' },
+              { id: 'sidebar_wonderland_next', type: 'sidebar', kicker: 'Active Build Queue', title: 'Next Steps for Incoming Threads (GlowTunes & Presenter Polish)' }
+            ]
+          },
+          {
+            section: 'portal_frontpage_plan',
+            partLabel: 'Chapter 6 • Public Front Page',
+            title: 'The Public Front Page Project: Portal',
+            blocks: [
+              { id: 'p_handoff_portal_1', type: 'p' },
+              { id: 'sidebar_portal_fork_spec', type: 'sidebar', kicker: 'Portal Architecture', title: 'Forking Workflow, Summary JSON & Sensitive Layer' }
+            ]
+          },
+          {
+            section: 'next_actions',
+            partLabel: 'Chapter 6 • Action Items',
+            title: 'Immediate Next Engineering Priorities',
+            blocks: [
+              { id: 'p_handoff_tasks_1', type: 'p' },
+              { id: 'sidebar_next_thread_checklist', type: 'sidebar', kicker: 'Handoff Checklist', title: 'Actionable Next-Thread Checklist' }
+            ]
+          },
+          {
+            section: 'wip_comments_and_portal_spa',
+            partLabel: 'Chapter 6 • Work in Progress (Nov 17, 2026)',
+            title: 'WIP Ledger: Unified Inline Comments, Partial Documents, Portal SPA & Next Project Spec',
+            blocks: [
+              { id: 'p_wip_status_1', type: 'p' },
+              { id: 'sidebar_wip_changed_files', type: 'sidebar', kicker: 'Change Manifest', title: 'All Files Modified & Created (Nov 17, 2026)' },
+              { id: 'p_wip_testing_and_audit', type: 'p' },
+              { id: 'sidebar_next_project_hover_comments', type: 'sidebar', kicker: 'Next Major Project', title: 'Universal Hover-Anywhere Inline Comments ("Comment on Anything, Everywhere")' }
+            ]
+          }
+        ];
+      }
   static p_handoff_intro_1() {
     return [
       "In standard software development, AI chat conversations hit usage limits or context fatigue, stranding unfinished thoughts inside closed browser tabs. In our architecture, **the document itself preserves the active session state, recent accomplishments, and exact next steps.**",
@@ -167,6 +177,42 @@ class HomeHandoffContent {
         "  - Ensure `CommentThreadView` recalculates height cleanly whenever inline comment containers expand inside flex/grid layouts (images/captions/cards) and never clips `CommentNode` action menus.\n" +
         "  - Ensure Central `Comments Hub` collects, displays, jumps to, and combines comments from ALL targets (both `data-block-id` blocks and arbitrary XPath-addressed headings/images/captions) across every project.\n" +
         "  - Ensure Supabase `'live'` mode (`ServerAPI.js`) also persists/reads `threadMeta` (or reconstructs `dossierId/pageId/blockId/xpath` from `page_id` + `locator`) so cloud sync matches local mode."
+      ];
+    }
+
+  static p_wonderland_status_1() {
+      return [
+        "**Portal Wonderland Progress (Nov 18, 2026):** `Portal` (`v1.3.0`) has been upgraded into a cohesive public Wonderland designed for both YouTube video walkthroughs and instant AI consumption:",
+        "• **Full-Width Dynamic Spatial Constellation SVG (`PortalConstellationStage.js`):** Displays full descriptive node titles (`Family, Situation & Stella`, `Financial Valuation`, `CadPlan Spec + 3D`, etc.), inline `+4` subcategory expansion, animated cross-links, FLIP morphing onto a higher glass workspace, Orbit & Expand-All Blueprint modes, Side-by-Side Split Frame previews, tethered `SupabaseCommentsAdapter` threads, and a 30-second guided demo.",
+        "• **Saved Themes & Live Tweaks (`PortalThemeStudio.js`):** 5 cohesive themes (`Obsidian Telemetry`, `Drafting Blueprint`, `Archival Daylight`, `GlowTunes Synth`, `Phosphor CRT`) plus saved text scale, glow, corner radius, and grid toggles (`pt_theme_studio_v1`).",
+        "• **Multi-Step AI Prompt Cart (`PortalPromptCart.js`):** Lets visitors pick L1 Summary / L2 Full Chapter / L3 Source Code per topic with live token budget metering (`~chars/4`), smart presets, and future-proof `Portal/llms.txt` + `summaries.json` generation.",
+        "• **Apps Wonderland & `.GLB` + AccuDraw Showroom (`PortalAppArcade.js`, `PortalGlbShowroom.js`):** Showcases **GlowTunes (`AardvarkPlaylist`)** and 12+ sibling apps with lazy inline embeds, plus a direct-mount Three.js HDR `.GLB` Showroom hosting Rob's real `ferrari.glb` and `entrega-1.0-dremel.glb` models in `Portal/assets/models/` with interactive AccuDraw axis locking, `T`/`F`/`S` plane switching, key-in distance moves, and pad-surface snapping.",
+        "• **YouTube Presenter Mode (`PortalPresenterMode.js`):** Provides a keyboard-navigated (`←`/`→`) 7-beat walkthrough rail plus a 'Build Your Own Living Portal' guide."
+      ];
+    }
+
+  static sidebar_wonderland_files() {
+      return [
+        "Portal Wonderland Files Added / Updated (Nov 18, 2026):\n" +
+        "• `Portal/js/PortalConstellationStage.js` (Hero SVG + Morphing Workspace + 30s Demo)\n" +
+        "• `Portal/js/PortalThemeStudio.js` (5 Saved Themes + Live Tweaks)\n" +
+        "• `Portal/js/PortalPromptCart.js` (L1/L2/L3 Context Picker + Token Budget + llms.txt)\n" +
+        "• `Portal/js/PortalGlbShowroom.js` (ThreeJSLoader GLTFLoader/DRACOLoader + AccuDraw Mover)\n" +
+        "• `Portal/js/PortalAppArcade.js` (GlowTunes & 13-App Inline Showcase)\n" +
+        "• `Portal/js/PortalPresenterMode.js` (YouTube 7-Beat Presenter Rail + Clone Guide)\n" +
+        "• `Portal/assets/models/` (`ferrari.glb`, `entrega-1.0-dremel.glb`, `models.json`)\n" +
+        "• `Portal/docs/WonderlandRoadmap.md` & `PortalDocContent` Chapter 11\n" +
+        "• `HomeSetup/state/portal_wonderland_handoff.json`"
+      ];
+    }
+
+  static sidebar_wonderland_next() {
+      return [
+        "Active Next Build Steps (Continue Seamlessly in Any Fresh Thread):\n" +
+        "1. **Split & Modularize `accuCad` (`AccuDraw`) — NEW THREAD FOCUS:** Do NOT reinvent AccuDraw or duplicate 3D environments. Split `accuCad` into composable slices (Compass, Drawing/SmartLine, `ViewManipulator`, Snapping, `ModelLoader`/.GLB Mover) for embedding inside `CadPlan` and `Portal`. Keep `Library/ThreeJSLoader.js` and `Basic3D` ultra-lean with only a tiny opt-in lazy hook (e.g. a *Load AccuDraw* button in `Basic3D`, never loaded by default). Bundle `Basic3D`, `accuCad`, `CadPlan`, `Library/ThreeJSLoader.js`, and `Portal` together when starting that thread.\n" +
+        "2. **GlowTunes Direct Spotlight (`AardvarkPlaylist`):** Add `?mode=glowtunes` / playlist preset deep-links (`pianoSongs.txt`, `robsMixTape.txt`) so Portal opens straight into GlowTunes visualizer mode.\n" +
+        "3. **Digital Twin Contact & Accountability:** Portal v1.4 includes the Open Contact & Note for Stella doorway (`SupabaseCommentsAdapter` inbox + configurable email). Continue refining free GitHub Pages + Supabase live sync.\n" +
+        "4. **Deploy Updated Repos:** 1-Tap Checkpoint & Deploy `Portal`, `HomeSetup`, and `Models3D` (for larger `.glb` assets) to GitHub Pages."
       ];
     }
 }
