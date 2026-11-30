@@ -96,14 +96,14 @@ class HomeHandoffContent {
   }
 
   static sidebar_next_thread_checklist() {
-      return [
-        "Active Next-Thread Action Checklist (Updated Nov 17, 2026):\n" +
-        "• [Step 1 • Immediate] Run `RUN: SERVER` to syntax-check the 11 updated files (`Library/PartialDocumentEngine.js`, `LunoLoader.js`, `DocumentReader.js`, `Portal/*`, `Luno/*`) and scan ALL `LunoProjects/*` directories for documentation apps, unlinked `Portal` candidates, and stale duplicate `Comments`/`Notes` files.\n" +
-        "• [Step 2 • Audit & Fix] Test `Portal` front page, `#/composed`, `#/app/<ProjectName>` in-place SPA switching, inline `Comments`, and `Comments Hub` across every `DocumentReader` app (`Portal`, `Opus`, `HomeSetup`, `CadPlan`, `EconomicsOfAutomation`, `QuoraToys`) and custom app (`situation`, `ValuationOfAccudraw`, `accudraw`, `JobsAndAI`, plus newly discovered sibling apps).\n" +
-        "• [Step 3 • Next Project] Implement Universal Hover-Anywhere Inline Comments (`💬` hover indicator -> inline `Comments` expansion on titles, headings, images, captions, and Portal front-page elements) globally through `Library/` and `Comments/`.\n" +
-        "• [Step 4 • Cloud & Deploy] Verify Supabase `'live'` mode parity for inline `Comments` + `threadMeta`, then 1-tap deploy `Library`, `Comments`, `Portal`, `HomeSetup`, `Luno`, and any updated sibling repositories to GitHub Pages."
-      ];
-    }
+        return [
+          "Active Next-Thread Action Checklist (Updated Nov 30, 2026):\n" +
+          "• [Step 1 • Verify Deploy & UX] Test Luno 1-tap Checkpoint & Deploy across sibling projects (confirming unpushed `ahead` commit detection, visible push output, SSH fallback on Linux, header `↗ Open <Project>` button, non-auto-iframe switching, and top-level `🍴 Fork` in Projects + `.ZIP` download).\n" +
+          "• [Step 2 • Linux ↔ Mac Parity] Run Git Sync on Ubuntu ZBook (`rob-HP-ZBook-15-G6`, `10.0.0.247`) and Mac Mini (`mac-mini-rob.local`) via `🔄 Git Sync` -> `🔍 Scan LAN Peers`.\n" +
+          "• [Step 3 • AccuDraw Modularization] Split `accuCad` into composable slices (Compass, SmartLine, ViewManipulator, Snapping, ModelLoader) for embedding inside `CadPlan` and `Portal`, keeping `Basic3D` and `Library/ThreeJSLoader.js` lean.\n" +
+          "• [Step 4 • Cloud & Deploy] Verify Supabase `'live'` mode parity for inline `Comments` and deploy updated `Portal`, `HomeSetup`, `Luno`, and `Library` sites to GitHub Pages."
+        ];
+      }
   static p_handoff_portal_1() {
       const pUrl = typeof HomeHandoffComponent !== 'undefined' ? HomeHandoffComponent.resolveAppUrl('Portal') : '../Portal/index.html';
       const qUrl = typeof HomeHandoffComponent !== 'undefined' ? HomeHandoffComponent.resolveAppUrl('QuoraToys') : '../QuoraToys/index.html';

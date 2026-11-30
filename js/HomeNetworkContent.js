@@ -43,13 +43,13 @@ class HomeNetworkContent {
     }
 
   static p_net_mesh_1() {
-      return [
-        "All devices communicate through native Luno services standardized exclusively on **Port 8080** over local LAN and authenticated Git protocols:",
-        "1. **Mac Workstation (10.0.0.226:8080):** Running Luno `v3.8.0` on Apple Silicon (`mac-mini-rob.local`) at `/Users/rob/source/LunoProjects/`. All sibling projects are served live over HTTP, allowing zero-latency peer synchronization via `POST /api/save`.",
-        "2. **Ubuntu Host (10.0.0.245:8080):** Hosts the portable Luno development server (`/home/rob/source/LunoProjects/Luno/server.js`), background task runner queue, and synchronized Git workspace files.",
-        "3. **Dynamic LAN Subnet Discovery:** Machines do not assume static IP addresses. If a machine's IP rotates under router DHCP, Luno's subnet discovery scans the local `/24` subnet on Port 8080 to locate active peer nodes automatically."
-      ];
-    }
+        return [
+          "All devices communicate through native Luno services standardized exclusively on **Port 8080** over local LAN and authenticated Git protocols:",
+          "1. **Mac Workstation (`mac-mini-rob.local` / `10.0.0.226:8080`):** Running Luno on Apple Silicon at `/Users/rob/source/LunoProjects/`, serving sibling projects live over HTTP.",
+          "2. **Ubuntu Laptop (`rob-HP-ZBook-15-G6` / `10.0.0.247:8080` via DHCP):** Hosts the portable Luno development server at `/home/rob/source/LunoProjects/Luno/server.js`, background task runner queue, and synchronized Git workspace.",
+          "3. **Dynamic LAN Subnet Discovery (Zero Hardcoding):** Machines do not bake static IPs into `Luno` core. When router DHCP moves the Linux box from `10.0.0.245` to `10.0.0.247`, `/api/peer/discover` scans the active `/24` subnet on Port 8080 and caches live peers in gitignored `Luno/.luno-peers.json`."
+        ];
+      }
   static p_net_mesh_2() {
     return [
       "Because every machine has a known LAN hostname or static IP reservation on your local router, automation scripts can ping, check service availability, or push data buffers between endpoints deterministically."
@@ -57,15 +57,15 @@ class HomeNetworkContent {
   }
 
   static sidebar_network_ports() {
-      return [
-        "Local Fleet Network Port Directory:\n" +
-        "• Port 8080: Universal Luno Workspace Standard (Ubuntu Laptop & Mac Workstation)\n" +
-        "• Dynamic IP Discovery: Scans active local subnet (10.0.0.1-254) on Port 8080\n" +
-        "• Port 3001: WebRTC P2P Signaling Server (signal-server.js)\n" +
-        "• SSH Key Auth: Ed25519 key pair configured for karmatics GitHub\n" +
-        "• GitHub Remote Protocol: `git@github.com:karmatics/<repo>.git` (with HTTPS pull fallback)"
-      ];
-    }
+        return [
+          "Local Fleet Network Port Directory:\n" +
+          "• Port 8080: Universal Luno Workspace Standard (Mac Mini & Ubuntu HP ZBook)\n" +
+          "• Ubuntu Host: `rob-HP-ZBook-15-G6.local` (latest observed DHCP IP: `10.0.0.247:8080`)\n" +
+          "• Mac Mini Host: `mac-mini-rob.local` (latest observed DHCP IP: `10.0.0.226:8080`)\n" +
+          "• Dynamic Discovery: `/api/peer/discover` scans active `/24` LAN subnet on Port 8080\n" +
+          "• GitHub Auth on Linux: Ed25519 SSH authenticated as `karmatics`; HTTPS remotes auto-upgrade/fallback to SSH when pushing without a PAT"
+        ];
+      }
   static p_net_ssh_1() {
     return [
       "**Key-Based SSH Connectivity:** Between the Linux host, Mac, and Windows machine, passwordless public-key authentication is configured using Ed25519 or RSA keys. This allows Node.js runner scripts on the Linux box to execute remote commands seamlessly—such as telling the Mac to run a build or telling Windows to verify an executable—without manual password prompts."
@@ -88,33 +88,33 @@ class HomeNetworkContent {
   }
 
   static p_net_recon_1() {
-    return [
-      "**The Active Mac Reconnaissance Protocol:** To bridge the repository and Git gap between the Linux laptop and the Mac workstation, we execute bidirectional cross-wire fleet audits over Port 8080.",
-      "The live fleet audit verifies:",
-      "1. **Mac Workstation Online & Synced:** Reached at `10.0.0.226:8080` running Luno v3.8.0 on Darwin ARM64 (`mac-mini-rob.local`).",
-      "2. **50+ Git Repositories & 60 Workspace Projects Verified:** Active projects on Linux and Mac are Git-initialized on branch `main` and wired to `karmatics` GitHub remotes.",
-      "3. **Shared Library Parity:** `DocumentReader.js`, `CadPlanItemNotes.js`, `CadPlanDocumentEditor.js`, `CadPlanAardvark.js`, and `SupabaseCommentsAdapter.js` stay synchronized across peers.",
-      "4. **GitHub Pages Ready:** `.nojekyll` is ensured automatically across repositories before deployment."
-    ];
-  }
-  static p_net_recon_2() {
       return [
-        "**Luno-to-Luno Federation Confirmed:** Our cross-wire dispatch confirmed that the Ubuntu laptop communicates directly with the Mac's Luno server at `http://10.0.0.226:8080/api/save?project=Luno`.",
-        "The server script executed natively inside Node.js on the Mac (`darwin`, user `rob`, homedir `/Users/rob`), verifying that we have zero-password remote execution across the local network.",
-        "This enables automated Git reconciliation, remote file audits, and cross-machine synchronization without touching command-line SSH."
+        "**The Active Mac ↔ Linux Reconnaissance Protocol:** To verify repository and Git parity between the Ubuntu ZBook and the Mac Mini workstation, we run cross-wire fleet audits over Port 8080.",
+        "The live fleet audit verifies:",
+        "1. **Mac Mini Workstation:** `mac-mini-rob.local` (`10.0.0.226:8080`), Darwin ARM64.",
+        "2. **Ubuntu HP ZBook (`rob-HP-ZBook-15-G6`):** Node `v22.23.4`, `/home/rob/source/LunoProjects`, DHCP IP `10.0.0.247:8080` (previously `10.0.0.245`).",
+        "3. **Git Auth Parity:** SSH key `~/.ssh/id_ed25519` is authenticated on GitHub as `karmatics`, while some Linux clones originally used HTTPS `origin` URLs without a PAT (`LunoServer` automatically falls back to SSH push when HTTPS lacks a token).",
+        "4. **GitHub Pages Ready:** `.nojekyll` is ensured automatically across repositories before deployment."
       ];
     }
 
+  static p_net_recon_2() {
+        return [
+          "**Luno-to-Luno Federation Confirmed:** Either node can relay commands to its discovered peer over Port 8080 (`POST /api/peer/relay` or `POST /api/save?project=...`), executing natively inside Node.js without manual terminal SSH.",
+          "Discovered peer addresses are cached locally in gitignored `Luno/.luno-peers.json` (and optional `Luno/.luno-local.json`) so DHCP IP rotations never require code edits to `Luno`."
+        ];
+      }
+
   static sidebar_recon_checklist() {
-      return [
-        "Live Cross-Machine Recon Checklist:\n" +
-        "• 1. Mac Mini Host: `mac-mini-rob.local` / 10.0.0.226 on Port 8080 (Luno v3.8.0)\n" +
-        "• 2. Linux Peer: `10.0.0.245` on Port 8080 (`/home/rob/source/LunoProjects/Luno`, v3.8.0)\n" +
-        "• 3. Remote Script Execution: Confirmed operational via POST /api/save\n" +
-        "• 4. GitHub Pages: `HomeSetup`, `Opus`, `Luno`, `Library`, and sibling sites live with `.nojekyll`\n" +
-        "• 5. State Persistence: Full parity matrix saved to `HomeSetup/state/fleet_sync_report.json`"
-      ];
-    }
+        return [
+          "Live Cross-Machine Recon Checklist:\n" +
+          "• 1. Mac Mini Host: `mac-mini-rob.local` / `10.0.0.226:8080` (`/Users/rob/source/LunoProjects`)\n" +
+          "• 2. Ubuntu HP ZBook: `rob-HP-ZBook-15-G6` / `10.0.0.247:8080` (`/home/rob/source/LunoProjects`, Node v22.23.4)\n" +
+          "• 3. Peer Registry: Stored in gitignored `Luno/.luno-peers.json` (zero hardcoding in Luno core)\n" +
+          "• 4. Git Push Resilience: Tracks unpushed `ahead` commits & auto-falls back from HTTPS to SSH on Linux\n" +
+          "• 5. State Snapshot: Full recon stored in `HomeSetup/state/linux_diag_report.json`"
+        ];
+      }
 }
 
 globalThis.HomeNetworkContent = HomeNetworkContent;

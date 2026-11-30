@@ -82,128 +82,128 @@ class HomeHandoffComponent {
   }
 
   static async probeLinuxLink() {
-      if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
-        alert('ℹ️ Running in public static GitHub Pages mode.\nLAN Port 8080 peer probing is available when running Luno locally.');
-        return;
-      }
+        if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+          alert('ℹ️ Running in public static GitHub Pages mode.\nLAN Port 8080 peer probing is available when running Luno locally.');
+          return;
+        }
 
-      const btn = document.getElementById('btn-probe-linux-link');
-      const statusText = document.getElementById('linux-probe-status-text');
-      const badge = document.getElementById('mac-linux-sync-badge');
-      const peerHost = (typeof LunoDeployEngine !== 'undefined') ? LunoDeployEngine.getPeerHost() : '10.0.0.245';
+        const btn = document.getElementById('btn-probe-linux-link');
+        const statusText = document.getElementById('linux-probe-status-text');
+        const badge = document.getElementById('mac-linux-sync-badge');
+        const peerHost = ((typeof LunoDeployEngine !== 'undefined') && LunoDeployEngine.getPeerHost()) || '10.0.0.247';
 
-      if (btn) btn.textContent = `⏳ Probing (${peerHost}:8080)...`;
-      if (statusText) statusText.textContent = `Executing server probe to http://${peerHost}:8080...`;
+        if (btn) btn.textContent = `⏳ Probing (${peerHost}:8080)...`;
+        if (statusText) statusText.textContent = `Executing server probe to http://${peerHost}:8080...`;
 
-      try {
-        const payload = {
-          files: [],
-          serverScript: `
-            const http = require('http');
-            const port = 8080;
-            const host = "${peerHost}";
-            return new Promise(resolve => {
-              const req = http.get('http://' + host + ':' + port + '/api/ping', { timeout: 3500 }, res => {
-                let body = '';
-                res.on('data', c => body += c);
-                res.on('end', () => {
-                  try { resolve({ ok: true, host, port, data: JSON.parse(body) }); }
-                  catch(e) { resolve({ ok: true, host, port, raw: body }); }
+        try {
+          const payload = {
+            files: [],
+            serverScript: `
+              const http = require('http');
+              const port = 8080;
+              const host = "${peerHost}";
+              return new Promise(resolve => {
+                const req = http.get('http://' + host + ':' + port + '/api/ping', { timeout: 3500 }, res => {
+                  let body = '';
+                  res.on('data', c => body += c);
+                  res.on('end', () => {
+                    try { resolve({ ok: true, host, port, data: JSON.parse(body) }); }
+                    catch(e) { resolve({ ok: true, host, port, raw: body }); }
+                  });
                 });
+                req.on('timeout', () => { req.destroy(); resolve({ ok: false, error: 'Timed out on port 8080' }); });
+                req.on('error', err => resolve({ ok: false, error: err.message }));
               });
-              req.on('timeout', () => { req.destroy(); resolve({ ok: false, error: 'Timed out on port 8080' }); });
-              req.on('error', err => resolve({ ok: false, error: err.message }));
-            });
-          `
-        };
+            `
+          };
 
-        const res = await fetch('/api/save?project=HomeSetup', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
+          const res = await fetch('/api/save?project=HomeSetup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
 
-        let probeResult = null;
-        if (data && data.llmFeedback) {
-          const match = data.llmFeedback.match(/--- Return Value ---\s*([\s\S]*)/);
-          if (match) {
-            try { probeResult = JSON.parse(match[1]); } catch (e) {}
+          let probeResult = null;
+          if (data && data.llmFeedback) {
+            const match = data.llmFeedback.match(/--- Return Value ---\s*([\s\S]*)/);
+            if (match) {
+              try { probeResult = JSON.parse(match[1]); } catch (e) {}
+            }
           }
+
+          if (probeResult && probeResult.ok) {
+            if (btn) btn.textContent = `✓ Peer Online (${peerHost})`;
+            if (badge) {
+              badge.textContent = `Connected (${probeResult.host}:${probeResult.port})`;
+              badge.style.background = '#10b981';
+            }
+            if (statusText) {
+              statusText.innerHTML = `<span style="color:#10b981;font-weight:bold;">✓ Peer node is online on Port 8080!</span><br>Luno Server is actively responding at http://${probeResult.host}:${probeResult.port}.`;
+            }
+            alert(`✓ Successfully reached peer node at http://${probeResult.host}:${probeResult.port}!`);
+          } else {
+            if (btn) btn.textContent = `⚠️ Peer Standby (${peerHost})`;
+            if (badge) {
+              badge.textContent = 'Peer Standby';
+              badge.style.background = '#f59e0b';
+            }
+            if (statusText) {
+              const errMsg = probeResult?.error || 'No response on port 8080';
+              statusText.innerHTML = `<span style="color:#f59e0b;font-weight:bold;">Notice: Peer node on ${peerHost}:8080 not responding (${errMsg}).</span>`;
+            }
+          }
+        } catch (err) {
+          if (btn) btn.textContent = '❌ Probe Error';
+          if (statusText) statusText.textContent = `Error: ${err.message}`;
         }
-
-        if (probeResult && probeResult.ok) {
-          if (btn) btn.textContent = `✓ Peer Online (${peerHost})`;
-          if (badge) {
-            badge.textContent = `Connected (${probeResult.host}:${probeResult.port})`;
-            badge.style.background = '#10b981';
-          }
-          if (statusText) {
-            statusText.innerHTML = `<span style="color:#10b981;font-weight:bold;">✓ Peer node is online on Port 8080!</span><br>Luno Server is actively responding at http://${probeResult.host}:${probeResult.port}.`;
-          }
-          alert(`✓ Successfully reached peer node at http://${probeResult.host}:${probeResult.port}!`);
-        } else {
-          if (btn) btn.textContent = `⚠️ Peer Standby (${peerHost})`;
-          if (badge) {
-            badge.textContent = 'Peer Standby';
-            badge.style.background = '#f59e0b';
-          }
-          if (statusText) {
-            const errMsg = probeResult?.error || 'No response on port 8080';
-            statusText.innerHTML = `<span style="color:#f59e0b;font-weight:bold;">Notice: Peer node on ${peerHost}:8080 not responding (${errMsg}).</span>`;
-          }
-        }
-      } catch (err) {
-        if (btn) btn.textContent = '❌ Probe Error';
-        if (statusText) statusText.textContent = `Error: ${err.message}`;
       }
-    }
 
   static async syncFleetGit(action = 'push', targetHost = '') {
-      if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
-        alert('ℹ️ Running in public static GitHub Pages mode.\nFleet Git Sync is available when running Luno locally on port 8080.');
-        return;
-      }
-
-      const statusText = document.getElementById('linux-probe-status-text') || document.getElementById('mac-linux-sync-badge');
-      if (typeof LunoDeployEngine === 'undefined') {
-        alert('LunoDeployEngine module is only mounted inside Luno Workspace. Open Luno to run Fleet Git Sync.');
-        return;
-      }
-
-      const peerHost = targetHost || LunoDeployEngine.getPeerHost();
-      const isLinux = typeof ClientApp !== 'undefined' && (ClientApp.isLinux || ClientApp.activePlatform === 'linux');
-      const hostLabel = targetHost ? `Node (${targetHost}:8080)` : (isLinux ? 'Linux' : 'Mac');
-      const actionLabel = action === 'push' ? 'Push All' : (action === 'pull' ? 'Catch Up (Pull All)' : 'Cross-Node Fleet Sync');
-
-      if (statusText) statusText.textContent = `⏳ Executing ${actionLabel} on ${hostLabel}...`;
-
-      if (action === 'cross_node') {
-        if (statusText) statusText.textContent = `⏳ Syncing ${hostLabel} with peer (${peerHost}:8080)...`;
-        const res = await LunoDeployEngine.syncEverything({
-          peerHost: peerHost,
-          onProgress: function(msg) {
-            if (statusText) statusText.textContent = msg;
-          }
-        });
-
-        if (res && res.success) {
-          alert(`✅ Fleet Sync Complete!\n${res.summary}`);
-          if (statusText) statusText.textContent = '✓ Repositories in sync with peer & GitHub Pages';
-        } else {
-          alert(`⚠️ Fleet sync notice:\n${res?.error || 'Check network connection'}`);
+        if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+          alert('ℹ️ Running in public static GitHub Pages mode.\nFleet Git Sync is available when running Luno locally on port 8080.');
+          return;
         }
-        return;
-      }
 
-      const res = await LunoDeployEngine.fleetSync(action, { host: targetHost });
-      if (res && res.success) {
-        alert(`✅ ${actionLabel} Complete for ${res.totalRepos || 0} repositories on ${hostLabel}!`);
-        if (statusText) statusText.textContent = `✓ ${actionLabel} Succeeded (${new Date().toLocaleTimeString()})`;
-      } else {
-        alert(`❌ ${actionLabel} Error:\n${res?.error || 'Failed'}`);
+        const statusText = document.getElementById('linux-probe-status-text') || document.getElementById('mac-linux-sync-badge');
+        if (typeof LunoDeployEngine === 'undefined') {
+          alert('LunoDeployEngine module is only mounted inside Luno Workspace. Open Luno to run Fleet Git Sync.');
+          return;
+        }
+
+        const peerHost = targetHost || LunoDeployEngine.getPeerHost() || '10.0.0.247';
+        const isLinux = typeof ClientApp !== 'undefined' && (ClientApp.isLinux || ClientApp.activePlatform === 'linux');
+        const hostLabel = targetHost ? `Node (${targetHost}:8080)` : (isLinux ? 'Linux' : 'Mac');
+        const actionLabel = action === 'push' ? 'Push All' : (action === 'pull' ? 'Catch Up (Pull All)' : 'Cross-Node Fleet Sync');
+
+        if (statusText) statusText.textContent = `⏳ Executing ${actionLabel} on ${hostLabel}...`;
+
+        if (action === 'cross_node') {
+          if (statusText) statusText.textContent = `⏳ Syncing ${hostLabel} with peer (${peerHost}:8080)...`;
+          const res = await LunoDeployEngine.syncEverything({
+            peerHost: peerHost,
+            onProgress: function(msg) {
+              if (statusText) statusText.textContent = msg;
+            }
+          });
+
+          if (res && res.success) {
+            alert(`✅ Fleet Sync Complete!\n${res.summary}`);
+            if (statusText) statusText.textContent = '✓ Repositories in sync with peer & GitHub Pages';
+          } else {
+            alert(`⚠️ Fleet sync notice:\n${res?.error || 'Check network connection'}`);
+          }
+          return;
+        }
+
+        const res = await LunoDeployEngine.fleetSync(action, { host: targetHost });
+        if (res && res.success) {
+          alert(`✅ ${actionLabel} Complete for ${res.totalRepos || 0} repositories on ${hostLabel}!`);
+          if (statusText) statusText.textContent = `✓ ${actionLabel} Succeeded (${new Date().toLocaleTimeString()})`;
+        } else {
+          alert(`❌ ${actionLabel} Error:\n${res?.error || 'Failed'}`);
+        }
       }
-    }
   static _buildHeader() {
     return makeElement('div', {
       style: { padding: '12px 16px', background: 'rgba(15, 23, 42, 0.95)', borderBottom: '1px solid #21262d', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }

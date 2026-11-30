@@ -41,13 +41,13 @@ class HomeTopologyContent {
       "The setup currently centers around four physical compute points plus two mobile phones: the **Ubuntu Linux laptop** (portable workhorse and live demo rig), the **Mac Mini workstation** (living room, connected to the big dual monitors, holding ScreenFlow and primary Git pushes), the **Windows laptop** (dead battery, tethered 24/7 to the HP charger hub), and **two smartphones** (where Luno was originally developed, serving as primary dictation and review decks)."
     ];
   }
-  static p_topo_intro_2() {
-        return [
-          "Our fleet synchronization audit confirms the local repository layout on both primary development hosts: `/Users/rob/source/LunoProjects/` on the Mac Mini (`mac-mini-rob.local`) and `/home/rob/source/LunoProjects/` on the Ubuntu Linux laptop (`10.0.0.245:8080`). Over 50 projects—including `HomeSetup`, `Opus`, `CadPlan`, `accuCad`, `QuoraToys`, `situation`, `Library`, and `Luno`—are Git-initialized on branch `main`, wired to `karmatics` GitHub remotes, and deployed with `.nojekyll` active on GitHub Pages.",
-          "Both machines run Luno `v3.8.0` on **Port 8080**, enabling zero-password HTTP peer discovery and live synchronization across the local Wi-Fi mesh without manual SSH."
-        ];
-      }
 
+  static p_topo_intro_2() {
+          return [
+            "Our fleet synchronization audit (`HomeSetup/state/linux_diag_report.json` and `HomeSetup/state/peers.json`) confirms the local repository layout on both primary development hosts: `/Users/rob/source/LunoProjects/` on the Mac Mini (`mac-mini-rob.local`) and `/home/rob/source/LunoProjects/` on the Ubuntu Linux laptop (`rob-HP-ZBook-15-G6`, Node.js `v22.23.4`, currently assigned `10.0.0.247` via router DHCP after previously holding `10.0.0.245`).",
+            "Because router DHCP leases shift IPs (`10.0.0.245` → `10.0.0.247`), **Luno itself must remain machine-agnostic**: personal IPs, hostnames, and repo lists belong in gitignored local config (`Luno/.luno-local.json`, `Luno/.luno-peers.json`, and `localStorage`) and are documented here in `HomeSetup` rather than burned into Luno's core source code."
+          ];
+        }
   static sidebar_fleet_roles() {
     return [
       "Physical Fleet Breakdown:\n" +
@@ -59,12 +59,11 @@ class HomeTopologyContent {
   }
 
   static p_topo_linux_1() {
-    return [
-      "**Ubuntu Laptop (Portable Workhorse & Demo Rig):** This machine is an old corporate laptop gifted to me, wiped clean of Windows and running Ubuntu. It is fast, clean, and has a healthy battery.",
-      "Crucially, because it is portable and runs a complete local Luno web server (`v3.8.0` on Port 8080), this is the machine I can unplug and take anywhere to give live, offline demos of Luno and our spatial software tools."
-    ];
-  }
-
+      return [
+        "**Ubuntu Laptop (`rob-HP-ZBook-15-G6` — Portable Workhorse & Demo Rig):** An HP ZBook 15 G6 laptop wiped clean of Windows and running Ubuntu with Node.js `v22.23.4`, healthy battery life, SSH GitHub authentication (`karmatics` via `~/.ssh/id_ed25519`), and workspace root `/home/rob/source/LunoProjects`.",
+        "Crucially, because it is portable and runs a complete local Luno web server (Port `8080`, discovered dynamically on the LAN via mDNS `rob-HP-ZBook-15-G6.local` or `/api/peer/discover`), this is the machine I can unplug and take anywhere for live offline demos."
+      ];
+    }
   static p_topo_mac_1() {
     return [
       "**Mac Mini Workstation (Living Room Big Monitors):** The Mac Mini (`mac-mini-rob.local`) is wired to the big desktop monitors in the living room and holds synchronized GitHub deployment keys for our GitHub Pages sites.",
