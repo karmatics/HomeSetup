@@ -10,6 +10,15 @@ class HomeHandoffContent {
   static manifest() {
         return [
           {
+            section: 'ecosystem_cleanup_dec2026',
+            partLabel: 'Chapter 6 • Dec 3, 2026 Ecosystem Cleanup',
+            title: 'LunoProjects Inventory, Assets Hub, Lego Modularization & Continuation Ledger',
+            blocks: [
+              { id: 'p_cleanup_dec2026_summary', type: 'p' },
+              { id: 'sidebar_cleanup_dec2026_queue', type: 'sidebar', kicker: 'Continuation Queue', title: 'Completed Batches (#1–#17) & Remaining Loose Ends' }
+            ]
+          },
+          {
             section: 'handoff_deck',
             partLabel: 'Chapter 6 • State Ledger',
             title: 'Active Session State & Fresh-Thread Deck',
@@ -61,6 +70,27 @@ class HomeHandoffContent {
           }
         ];
       }
+  static p_cleanup_dec2026_summary() {
+    return [
+      "**Dec 3, 2026 Ecosystem Overhaul Complete (Batches #1–#17):** Starting from 88 directories / 1,379 JS files / 579,520 raw JS lines, the workspace has been audited, deduplicated, and restructured around the **Luno-Sized Lego Architecture**.",
+      "• **Central `Assets/` Hub:** Consolidated canonical GLBs (`Assets/models/microphone.glb` [Shure SH55], `guitar.glb`, `officechair.glb`), `Assets/hdr/venice_sunset_1k.hdr` (eliminating 27 duplicates), and shared `JobsAndAI`/`situation` imagery (~80.9 MB duplicate folders removed). Removed unused/ugly root GLBs (`retro_microphone.glb`, `vintage_microphone.glb`, `couch.glb`, `office_chair.glb`).",
+      "• **`Library/` & `Basic3D/` Starter Template:** Split `Library/AccuDrawManipulator.js` (5,254L -> 2,755L + 7 submodules in `Library/manipulator/`), synced all 14 diverged CAD modules from `accuCad/js/` into `Library/cad/` and removed 39 duplicate CAD files from `accuCad/js/` (12,417L), and promoted `ModelLoader.js`, `Simple3dShapes.js`, and `JogShuttleWheel.js` into `Library/` with `Basic3D/` upgraded as the forkable starter template.",
+      "• **`Workshop/` Shell & Parametric Fireplace Wall Cutout:** Removed 10 pre-split leftovers + 3 GLBs from `Workshop/`, initialized git in `Assets/` and `WorkshopAssets/`, and added real-time `getFireplaceCutout()`, `setFireplaceCutout()`, `moveFireplaceCutout()`, `resizeFireplaceCutout()`, and `setFireplaceWall()` (`front`/`right`/`left`) coupled live to `WorkshopRaycaster` dragging."
+    ];
+  }
+
+  static sidebar_cleanup_dec2026_queue() {
+    return [
+      "Completed & Next Steps for Incoming Threads:\n" +
+      "• Done: Stripped 3 leaked GitHub PATs from Gears/Workshop/human .git/config (revoke token on GitHub).\n" +
+      "• Done: Removed _quarantine_commentsdocs (43,962L), Comments dead subfolders (29,363L), 23 runner.mjs clones, 12 unreferenced 3D src/ dirs (8,648L), dead files in Luno (457L) & Library (3,070L), and fixed CadPlan/luno.json.\n" +
+      "• Done: Archived 12 retired/clone dirs (vibes, LunoParser, House1-4, SteamCyberPunk, LegoCubesPuzzle, FireplaceClaude, FunInFourD, junk, PromptDumps) into _archive/.\n" +
+      "• Next 1: Further split AccuDrawManipulator.attach() inline 3D HUD into Library/manipulator/AccuDrawWidgetHud.js.\n" +
+      "• Next 2: Slim Workshop/Workshop.js (1,603L) by moving remaining exhibit glue into AssetCatalog adapters & CyberpunkWorkshop into a Basic3D-forked building shell.\n" +
+      "• Next 3: Review temp/cadcraft/ (Rust) and asdfasdf/ (4 JPGs), and clean remaining Comments/js/CadPlan* local duplicates."
+    ];
+  }
+
   static p_handoff_intro_1() {
     return [
       "In standard software development, AI chat conversations hit usage limits or context fatigue, stranding unfinished thoughts inside closed browser tabs. In our architecture, **the document itself preserves the active session state, recent accomplishments, and exact next steps.**",
