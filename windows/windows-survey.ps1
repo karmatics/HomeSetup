@@ -1,142 +1,157 @@
-# windows-survey.ps1 - READ-ONLY survey of this Windows machine for Luno fleet parity (HomeSetup Chapter 8).
-# Changes nothing. Prints no secrets: SSH key FILE NAMES only, credentials stripped from Git remotes.
-# Usage: powershell -ExecutionPolicy Bypass -File windows-survey.ps1 [-MacBase http://10.0.0.226:8080]
-param([string]$MacBase = 'http://10.0.0.226:8080')
+# Read-only Windows environment survey for HomeSetup Chapter 8
+# Makes zero system changes and outputs no private keys or tokens.
 
 $ErrorActionPreference = 'SilentlyContinue'
-$L = New-Object System.Collections.Generic.List[string]
-function Say([string]$s) { $L.Add($s) }
-function Head([string]$s) { $L.Add(''); $L.Add('## ' + $s) }
+$lines = New-Object System.Collections.Generic.List[string]
+function Add-Line([string]$s = '') { $lines.Add($s) }
 
-function Probe([string]$name, [string[]]$verArgs) {
-  $c = Get-Command $name -ErrorAction SilentlyContinue | Select-Object -First 1
-  if (-not $c) { Say ('- ' + $name + ': NOT FOUND'); return }
-  $v = ''
-  try { $v = (& $c.Source @verArgs 2>&1 | Select-Object -First 1 | Out-String).Trim() } catch { $v = '(version check failed)' }
-  Say ('- ' + $name + ': ' + $v + '  [' + $c.Source + ']')
-}
+Add-Line '# Windows Survey Report'
+Add-Line ("Generated: " + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz'))
+Add-Line ''
 
-function Reach([string]$h, [int]$p) {
-  $r = Test-NetConnection -ComputerName $h -Port $p -WarningAction SilentlyContinue
-  if ($r.TcpTestSucceeded) { return 'OPEN' } else { return 'CLOSED or UNREACHABLE' }
-}
-
-Say '# Windows Survey Report'
-Say ('Generated: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '  |  Script: windows-survey.ps1 (read-only)')
-
-Head 'Machine'
+# 1. OS & Hardware
 $os = Get-CimInstance Win32_OperatingSystem
 $cs = Get-CimInstance Win32_ComputerSystem
-Say ('- Computer: ' + $env:COMPUTERNAME + '   User: ' + $env:USERNAME)
-Say ('- OS: ' + $os.Caption + ' ' + $os.Version + ' (build ' + $os.BuildNumber + ', ' + $os.OSArchitecture + ')')
-Say ('- Model: ' + $cs.Manufacturer + ' ' + $cs.Model)
-Say ('- RAM: ' + [math]::Round($cs.TotalPhysicalMemory / 1GB, 1) + ' GB')
-Say ('- PowerShell: ' + $PSVersionTable.PSVersion.ToString() + '   ExecutionPolicy: ' + (Get-ExecutionPolicy))
-$bat = Get-CimInstance Win32_Battery
-if ($bat) { Say ('- Battery: present, status code ' + $bat.BatteryStatus + ', charge ' + $bat.EstimatedChargeRemaining + ' percent') } else { Say '- Battery: none detected' }
-Say ('- Power plan: ' + ((powercfg /getactivescheme) -join ' '))
-Get-PSDrive -PSProvider FileSystem | ForEach-Object {
-  if ($_.Used -ne $null) { Say ('- Drive ' + $_.Name + ': ' + [math]::Round($_.Free / 1GB, 1) + ' GB free of ' + [math]::Round(($_.Used + $_.Free) / 1GB, 1) + ' GB') }
+$disk = Get-PSDrive -Name C
+$freeGb = if ($disk) { [math]::Round($disk.Free / 1GB, 1) } else { 'unknown' }
+Add-Line '## System'
+Add-Line ("- ComputerName: " + $env:COMPUTERNAME)
+Add-Line ("- UserName: " + $env:USERNAME)
+Add-Line ("- UserProfile: " + $env:USERPROFILE)
+Add-Line ("- OS: " + $os.Caption + " (Build " + $os.BuildNumber + ", " + $os.OSArchitecture + ")")
+Add-Line ("- RAM_GB: " + [math]::Round($cs.TotalPhysicalMemory / 1GB, 1))
+Add-Line ("- C_Free_GB: " + $freeGb)
+Add-Line ''
+
+# 2. OneDrive & Folder Redirection
+$docsPath = [Environment]::GetFolderPath('MyDocuments')
+$deskPath = [Environment]::GetFolderPath('Desktop')
+Add-Line '## OneDrive & Standard Paths'
+Add-Line ("- OneDrive Env: " + $(if ($env:OneDrive) { $env:OneDrive } else { '(none)' }))
+Add-Line ("- Documents: " + $docsPath)
+Add-Line ("- Desktop: " + $deskPath)
+Add-Line ("- Recommended Workspace: " + (Join-Path $env:USERPROFILE 'source\LunoProjects'))
+Add-Line ''
+
+# 3. Network Profiles, IPs & Mac Reachability
+Add-Line '## Network & Mac Reachability'
+$profiles = Get-NetConnectionProfile
+foreach ($p in $profiles) {
+  Add-Line ("- Profile [" + $p.InterfaceAlias + "]: " + $p.Name + " | Category=" + $p.NetworkCategory + " | IPv4=" + $p.IPv4Connectivity)
 }
-
-Head 'Network'
-Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } | ForEach-Object {
-  Say ('- ' + $_.InterfaceAlias + ': ' + $_.IPAddress + '/' + $_.PrefixLength)
+$ips = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' }
+foreach ($ip in $ips) {
+  Add-Line ("- IPv4 [" + $ip.InterfaceAlias + "]: " + $ip.IPAddress)
 }
-Get-NetConnectionProfile | ForEach-Object { Say ('- Network profile "' + $_.Name + '": ' + $_.NetworkCategory + ' (' + $_.InterfaceAlias + ')') }
-$macUri = [uri]$MacBase
-Say ('- Mac Luno ' + $macUri.Host + ':' + $macUri.Port + ' -> ' + (Reach $macUri.Host $macUri.Port))
-Say ('- Linux peer 10.0.0.247:8080 -> ' + (Reach '10.0.0.247' 8080) + '  (expected closed while the Linux laptop is off)')
-Say ('- github.com:443 -> ' + (Reach 'github.com' 443))
-Say ('- github.com:22 (SSH) -> ' + (Reach 'github.com' 22))
-$mdns = 'NO'
-try { if ([System.Net.Dns]::GetHostAddresses('mac-mini-rob.local')) { $mdns = 'YES' } } catch { }
-Say ('- mac-mini-rob.local resolves from here: ' + $mdns)
+$port8080 = Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue
+Add-Line ("- Local Port 8080 In Use: " + $(if ($port8080) { 'YES (PID ' + ($port8080.OwningProcess -join ',') + ')' } else { 'NO (free)' }))
 
-Head 'Port 8080 on this machine'
-$lst = Get-NetTCPConnection -LocalPort 8080 -State Listen
-if ($lst) {
-  $lst | ForEach-Object { $p = Get-Process -Id $_.OwningProcess; Say ('- LISTENING: ' + $p.ProcessName + ' (pid ' + $_.OwningProcess + ') on ' + $_.LocalAddress) }
-} else { Say '- Nothing is listening on 8080 (good: Luno can claim it)' }
+foreach ($target in @('10.0.0.226', 'mac-mini-rob.local')) {
+  try {
+    $resp = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 -Uri ("http://" + $target + ":8080/api/ping")
+    Add-Line ("- Mac Luno http://" + $target + ":8080/api/ping -> HTTP " + $resp.StatusCode + " " + $resp.Content)
+  } catch {
+    Add-Line ("- Mac Luno http://" + $target + ":8080/api/ping -> UNREACHABLE (" + $_.Exception.Message + ")")
+  }
+}
+Add-Line ''
 
-Head 'Tools'
-Probe 'git' @('--version')
-Probe 'node' @('--version')
-Probe 'npm' @('--version')
-Probe 'ssh' @('-V')
-Probe 'ssh-keygen' @()
-Probe 'winget' @('--version')
-Probe 'pwsh' @('--version')
-Probe 'code' @('--version')
-$chrome = (Test-Path "$env:ProgramFiles\Google\Chrome\Application\chrome.exe") -or (Test-Path "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe") -or (Test-Path "$env:LocalAppData\Google\Chrome\Application\chrome.exe")
-$edge = Test-Path "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
-Say ('- Chrome installed: ' + $chrome + '   Edge installed: ' + $edge)
+# 4. Toolchain
+Add-Line '## Installed Toolchain'
+function Check-Cmd([string]$name, [string]$verArg = '--version') {
+  $cmd = Get-Command $name -ErrorAction SilentlyContinue
+  if (-not $cmd) { return "NOT FOUND" }
+  $ver = (& $cmd.Source $verArg 2>&1 | Select-Object -First 1)
+  return ("FOUND (" + $cmd.Source + ") -> " + $ver)
+}
+Add-Line ("- git: " + (Check-Cmd 'git' '--version'))
+Add-Line ("- node: " + (Check-Cmd 'node' '-v'))
+Add-Line ("- npm: " + (Check-Cmd 'npm' '-v'))
+Add-Line ("- ssh: " + (Check-Cmd 'ssh' '-V'))
+Add-Line ("- gh: " + (Check-Cmd 'gh' '--version'))
+Add-Line ("- winget: " + (Check-Cmd 'winget' '--version'))
+Add-Line ("- pwsh: " + (Check-Cmd 'pwsh' '-v'))
+Add-Line ("- PSVersion: " + $PSVersionTable.PSVersion.ToString())
+$gitBash = 'C:\Program Files\Git\bin\bash.exe'
+Add-Line ("- Git Bash: " + $(if (Test-Path $gitBash) { "FOUND ($gitBash)" } else { 'NOT FOUND' }))
+$chromePaths = @(
+  "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+  "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+  "$env:LocalAppData\Google\Chrome\Application\chrome.exe"
+) | Where-Object { Test-Path $_ }
+Add-Line ("- Chrome: " + $(if ($chromePaths) { $chromePaths[0] } else { 'NOT FOUND in standard paths' }))
+Add-Line ''
 
-Head 'Git configuration (global)'
+# 5. Git & SSH (file names only)
+Add-Line '## Git Config & SSH Files (Names Only)'
 if (Get-Command git -ErrorAction SilentlyContinue) {
-  foreach ($k in @('user.name', 'user.email', 'core.autocrlf', 'core.longpaths', 'core.eol', 'credential.helper', 'init.defaultBranch')) {
-    $v = (git config --global --get $k)
-    if (-not $v) { $v = '(unset)' }
-    Say ('- ' + $k + ' = ' + $v)
-  }
-} else { Say '- git is not installed yet' }
-
-Head 'SSH and GitHub authentication'
+  Add-Line ("- git user.name: " + (git config --global user.name))
+  Add-Line ("- git user.email: " + (git config --global user.email))
+  Add-Line ("- git core.autocrlf: " + (git config --global core.autocrlf))
+  Add-Line ("- git core.longpaths: " + (git config --global core.longpaths))
+  Add-Line ("- git init.defaultBranch: " + (git config --global init.defaultBranch))
+  Add-Line ("- git credential.helper: " + (git config --global credential.helper))
+}
 $sshDir = Join-Path $env:USERPROFILE '.ssh'
-if (Test-Path $sshDir) { Say ('- .ssh file names only: ' + ((Get-ChildItem $sshDir -File | Select-Object -ExpandProperty Name) -join ', ')) } else { Say '- No .ssh folder yet' }
-$agent = Get-Service ssh-agent
-if ($agent) { Say ('- ssh-agent service: ' + $agent.Status + ' / start type ' + $agent.StartType) } else { Say '- ssh-agent service: not present' }
-if (Get-Command ssh -ErrorAction SilentlyContinue) {
-  $t = (& ssh -o BatchMode=yes -o ConnectTimeout=8 -o UserKnownHostsFile=NUL -o StrictHostKeyChecking=no -T git@github.com 2>&1 | Out-String).Trim()
-  Say ('- ssh -T git@github.com says: ' + $t)
+if (Test-Path $sshDir) {
+  $sshFiles = Get-ChildItem $sshDir -Force | Select-Object -ExpandProperty Name
+  Add-Line ("- ~/.ssh files: " + ($sshFiles -join ', '))
+} else {
+  Add-Line '- ~/.ssh: (does not exist)'
 }
+Add-Line ''
 
-Head 'Folders, OneDrive and path limits'
-Say ('- User profile: ' + $env:USERPROFILE)
-if ($env:OneDrive) { Say ('- OneDrive: ' + $env:OneDrive) } else { Say '- OneDrive: not signed in' }
-Say ('- Desktop folder: ' + [Environment]::GetFolderPath('Desktop'))
-Say ('- Documents folder: ' + [Environment]::GetFolderPath('MyDocuments'))
-$lp = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled).LongPathsEnabled
-Say ('- Windows long paths enabled: ' + $lp)
+# 6. Power Plan
+Add-Line '## Power Scheme'
+Add-Line ("- " + (powercfg /getactivescheme 2>&1))
+Add-Line ''
 
-Head 'Existing Luno workspaces and repositories'
-$cands = @("$env:USERPROFILE\source\LunoProjects", "$env:USERPROFILE\LunoProjects", 'C:\LunoProjects', "$env:USERPROFILE\Documents\LunoProjects", "$env:USERPROFILE\Desktop\LunoProjects")
-$found = New-Object System.Collections.Generic.List[string]
-foreach ($c in $cands) { if (Test-Path $c) { $found.Add($c) } }
-Get-ChildItem -Path $env:USERPROFILE -Directory -Recurse -Depth 3 -Filter 'LunoProjects' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notlike '*\AppData\*' } | ForEach-Object {
-  if (-not $found.Contains($_.FullName)) { $found.Add($_.FullName) }
-}
-if ($found.Count -eq 0) { Say '- No LunoProjects folder found in the usual places (clean slate).' }
-foreach ($root in $found) {
-  Say ('- FOUND workspace: ' + $root)
-  Get-ChildItem $root -Directory | ForEach-Object {
-    $d = $_.FullName
-    $n = $_.Name
-    if (Test-Path (Join-Path $d '.git')) {
-      $st = @(git -C $d status -sb --porcelain 2>$null)
-      $head = ''
-      if ($st.Count -gt 0) { $head = $st[0] }
-      $dirty = [math]::Max(0, $st.Count - 1)
-      $rem = (git -C $d remote get-url origin 2>$null)
-      $rem = [regex]::Replace([string]$rem, '//[^/@\s]+@', '//')
-      Say ('  - ' + $n + ' | ' + $head + ' | dirty files: ' + $dirty + ' | ' + $rem)
-    } else { Say ('  - ' + $n + ' | (not a git repo)') }
+# 7. Existing Luno / LunoProjects Folders
+Add-Line '## Existing LunoProjects / Luno Folders'
+$searchRoots = @(
+  (Join-Path $env:USERPROFILE 'source'),
+  (Join-Path $env:USERPROFILE 'source\LunoProjects'),
+  $docsPath,
+  $deskPath,
+  'C:\source',
+  'C:\dev'
+) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique
+
+$foundDirs = New-Object System.Collections.Generic.List[string]
+foreach ($r in $searchRoots) {
+  if ((Split-Path $r -Leaf) -eq 'LunoProjects') {
+    $foundDirs.Add($r)
+  } else {
+    Get-ChildItem -Path $r -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'Luno|HomeSetup|CadPlan|Portal' } | ForEach-Object {
+      $foundDirs.Add($_.FullName)
+    }
   }
 }
 
-$report = [string]::Join([Environment]::NewLine, $L)
-$tmp = Join-Path $env:TEMP 'windows-survey-report.md'
-Set-Content -Path $tmp -Value $report -Encoding UTF8
-try { Set-Clipboard -Value $report } catch { }
-Write-Host $report
-Write-Host ''
-Write-Host ('Report saved to ' + $tmp + ' and copied to the clipboard.') -ForegroundColor Green
-
-# Best effort: hand the report to the Mac's Luno so it lands in HomeSetup/state/ (save path semantics unverified).
-try {
-  $payload = @{ files = @(@{ path = 'HomeSetup/state/windows_survey.md'; content = $report }) } | ConvertTo-Json -Depth 5
-  $resp = Invoke-RestMethod -Uri ($MacBase.TrimEnd('/') + '/api/save?project=HomeSetup') -Method Post -ContentType 'application/json; charset=utf-8' -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) -TimeoutSec 15 -ErrorAction Stop
-  Write-Host ('Sent to Mac Luno: ' + ($resp | ConvertTo-Json -Compress -Depth 3)) -ForegroundColor Green
-} catch {
-  Write-Host ('Could not hand the report to the Mac automatically (' + $_.Exception.Message + '). Use the clipboard copy instead.') -ForegroundColor Yellow
+$foundDirs = $foundDirs | Select-Object -Unique
+if ($foundDirs.Count -eq 0) {
+  Add-Line '- No existing LunoProjects / Luno folders detected in common locations.'
+} else {
+  foreach ($d in $foundDirs) {
+    Add-Line ("- Found: " + $d)
+    $subRepos = Get-ChildItem -Path $d -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName '.git') }
+    if ((Test-Path (Join-Path $d '.git')) -and -not $subRepos) { $subRepos = @(Get-Item $d) }
+    foreach ($repo in $subRepos) {
+      Push-Location $repo.FullName
+      $br = git rev-parse --abbrev-ref HEAD 2>$null
+      $st = (git status --porcelain 2>$null | Measure-Object).Count
+      $ah = git rev-list --count '@{u}..HEAD' 2>$null
+      Pop-Location
+      Add-Line ("  - " + $repo.Name + " [branch=" + $br + ", dirty=" + $st + ", ahead=" + $(if ($ah) { $ah } else { 'n/a' }) + "]")
+    }
+  }
 }
+
+$report = $lines -join "`r`n"
+$outPath = Join-Path $env:TEMP 'windows_survey.md'
+$report | Out-File -FilePath $outPath -Encoding utf8
+try { $report | Set-Clipboard } catch {}
+
+Write-Output $report
+Write-Output ''
+Write-Output ("Saved to: " + $outPath + " (and copied to clipboard).")
