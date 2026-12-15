@@ -8,57 +8,65 @@ class HomeWindowsContent {
   }
 
   static manifest() {
-    return [
-      {
-        section: 'win_status',
-        partLabel: 'Chapter 8 • Live Ledger',
-        title: 'Where We Are Right Now',
-        blocks: [
-          { id: 'p_win_status_1', type: 'p' },
-          { id: 'sidebar_win_checklist', type: 'sidebar', kicker: 'Bring-Up Ledger', title: 'Phase Checklist (Update After Every Step)' },
-          { id: 'sidebar_win_session_log', type: 'sidebar', kicker: 'Session Log', title: 'What Happened, Newest First' }
-        ]
-      },
-      {
-        section: 'win_plan',
-        partLabel: 'Chapter 8 • Strategy',
-        title: 'The Parity Plan',
-        blocks: [
-          { id: 'p_win_plan_1', type: 'p' },
-          { id: 'sidebar_win_decisions', type: 'sidebar', kicker: 'Decisions', title: 'Target Layout & Standing Decisions' }
-        ]
-      },
-      {
-        section: 'win_recon',
-        partLabel: 'Chapter 8 • Recon',
-        title: 'Windows Survey & Mac Recon Findings',
-        blocks: [
-          { id: 'p_win_recon_1', type: 'p' },
-          { id: 'sidebar_win_survey_cmd', type: 'sidebar', kicker: 'Run On Windows', title: 'The Read-Only Survey' },
-          { id: 'sidebar_win_recon_mac', type: 'sidebar', kicker: 'Mac Findings', title: 'Mac Recon Results' },
-          { id: 'sidebar_win_recon_windows', type: 'sidebar', kicker: 'Windows Findings', title: 'Windows Survey Results' }
-        ]
-      },
-      {
-        section: 'win_gotchas',
-        partLabel: 'Chapter 8 • Known Risks',
-        title: 'Windows-Specific Gotchas',
-        blocks: [
-          { id: 'p_win_gotchas_1', type: 'p' },
-          { id: 'sidebar_win_gotchas', type: 'sidebar', kicker: 'Neutralize Early', title: 'Ten Things That Commonly Break Mac-To-Windows Parity' }
-        ]
-      },
-      {
-        section: 'win_questions',
-        partLabel: 'Chapter 8 • Open Items',
-        title: 'Open Questions',
-        blocks: [
-          { id: 'sidebar_win_open_questions', type: 'sidebar', kicker: 'Ask, Do Not Guess', title: 'Open Questions For The Owner' }
-        ]
-      }
-    ];
-  }
-
+      return [
+        {
+          section: 'win_status',
+          partLabel: 'Chapter 8 • Live Ledger',
+          title: 'Where We Are Right Now',
+          blocks: [
+            { id: 'p_win_status_1', type: 'p' },
+            { id: 'sidebar_win_checklist', type: 'sidebar', kicker: 'Bring-Up Ledger', title: 'Phase Checklist (Update After Every Step)' },
+            { id: 'sidebar_win_session_log', type: 'sidebar', kicker: 'Session Log', title: 'What Happened, Newest First' }
+          ]
+        },
+        {
+          section: 'win_sync_playbook',
+          partLabel: 'Chapter 8 • Daily Workflow',
+          title: 'Keeping Mac & Windows In Sync (Zero Command Line)',
+          blocks: [
+            { id: 'p_win_sync_playbook_1', type: 'p' },
+            { id: 'sidebar_win_sync_playbook', type: 'sidebar', kicker: '1-Tap Luno Workflow', title: 'Daily Sync Playbook & Emergency-Only Fallbacks' }
+          ]
+        },
+        {
+          section: 'win_plan',
+          partLabel: 'Chapter 8 • Strategy',
+          title: 'The Parity Plan',
+          blocks: [
+            { id: 'p_win_plan_1', type: 'p' },
+            { id: 'sidebar_win_decisions', type: 'sidebar', kicker: 'Decisions', title: 'Target Layout & Standing Decisions' }
+          ]
+        },
+        {
+          section: 'win_recon',
+          partLabel: 'Chapter 8 • Recon',
+          title: 'Windows Survey & Mac Recon Findings',
+          blocks: [
+            { id: 'p_win_recon_1', type: 'p' },
+            { id: 'sidebar_win_survey_cmd', type: 'sidebar', kicker: 'Run On Windows', title: 'The Read-Only Survey' },
+            { id: 'sidebar_win_recon_mac', type: 'sidebar', kicker: 'Mac Findings', title: 'Mac Recon Results' },
+            { id: 'sidebar_win_recon_windows', type: 'sidebar', kicker: 'Windows Findings', title: 'Windows Survey Results' }
+          ]
+        },
+        {
+          section: 'win_gotchas',
+          partLabel: 'Chapter 8 • Known Risks',
+          title: 'Windows-Specific Gotchas',
+          blocks: [
+            { id: 'p_win_gotchas_1', type: 'p' },
+            { id: 'sidebar_win_gotchas', type: 'sidebar', kicker: 'Neutralize Early', title: 'Ten Things That Commonly Break Mac-To-Windows Parity' }
+          ]
+        },
+        {
+          section: 'win_questions',
+          partLabel: 'Chapter 8 • Open Items',
+          title: 'Open Questions',
+          blocks: [
+            { id: 'sidebar_win_open_questions', type: 'sidebar', kicker: 'Ask, Do Not Guess', title: 'Open Questions For The Owner' }
+          ]
+        }
+      ];
+    }
   static p_win_status_1() {
       return [
         "**Project opened Dec 14, 2026 — Core Bring-Up Complete (Dec 15, 2026).** The Windows laptop (`LAPTOP-PE807GEK`, `10.0.0.246:8080`) is now a full Luno peer of the Mac Mini (`10.0.0.226:8080`), with Luno running locally on Port 8080, clean SSH clones in `C:\\Users\\rob\\source\\LunoProjects`, two-way GitHub Fleet Sync, and live LAN peer discovery.",
@@ -103,7 +111,9 @@ class HomeWindowsContent {
   static sidebar_win_session_log() {
       return [
         "Session Log (newest first):\n" +
-        "• **Dec 15, 2026 — Step 5 & 6 complete: Full two-way sync & documentation parity.** Removed remaining `2>/dev/null` calls in `LunoServer.handleGitFileDiff` and `getLinuxSetupScript`. Pushed Windows `Luno` and `HomeSetup` to GitHub, rebased cleanly onto Mac, committed & pushed 12 Mac WIP repos (`AardvarkPlaylist`, `Basic3D`, `Bunny3d`, `ChristmasTree`, `DjController`, `GameTheoryStory`, `House`, `Library`, `Piano3D`, `StarterTemplate`, `accuCad`, `situation`), and pulled all repos onto Windows (`0` conflicts, `0` dirty repos on Windows). Updated Chapters 0, 1, 3, 6, 8, `HomeFleetVisualizer`, `HomeHandoffComponent`, and `HomeSummaries`.\n" +
+        "• **Dec 15, 2026 — `Skateboard` deployed & synced (`60` matching repos) + Daily Sync Playbook added.** Deployed `Skateboard` from Mac Luno (`git-credential-fill` auto-created `karmatics/Skateboard`), cloned onto Windows, cataloged remaining `21` un-deployed Mac Luno apps in `nonGit`, and added the zero-CLI Daily Sync Playbook to Chapter 8.\n" +
+        "• **Dec 15, 2026 — Parity verified (`59/59` shared repos match commit-for-commit).** Confirmed identical HEAD SHAs across all shared GitHub repos (`teacup` external `Lunocracy/teacup.git`; `8` Mac-local repos without GitHub remotes).\n" +
+        "• **Dec 15, 2026 — Step 5 & 6 complete: Full two-way sync & documentation parity.** Removed remaining `2>/dev/null` calls in `LunoServer.handleGitFileDiff` and `getLinuxSetupScript`, synced all 12 Mac WIP repos, and updated Chapters 0, 1, 3, 6, 8, `HomeFleetVisualizer`, `HomeHandoffComponent`, and `HomeSummaries`.\n" +
         "• **Dec 15, 2026 — 59/60 Windows repos cloned & two-way Port 8080 mesh verified.** Switched Wi-Fi to `Private`, opened `LunoPort8080` firewall rule, set AC sleep to Never, and verified `/api/peer/discover` on both nodes.\n" +
         "• **Dec 15, 2026 — Windows Luno live & `LunoServer.js` audited.** Started at `http://127.0.0.1:8080` (`v3.8.0`, `Node v24.14.1`) and patched `handleDeploy`, `handleGitPull`, `handleGitConflicts`, and `resolveGithubToken`.\n" +
         "• **Dec 14, 2026 — Mac & Windows recon complete; role confirmed.**"
@@ -199,6 +209,29 @@ class HomeWindowsContent {
         "2. **Fixed IPs:** are you willing to set DHCP reservations in the router for the Mac (`10.0.0.226`), Windows (`10.0.0.246`), and Linux (`10.0.0.247`) machines?\n" +
         "3. **Git identity alignment:** Windows currently has `Rob <rob@karmatics.com>` while Mac has `Rob Brown <rjbrown@gmail.com>`. Keep both as-is or unify them?\n" +
         "4. **Old `Desktop\\Luno`:** leave `C:\\Users\\rob\\Desktop\\Luno` alone or archive/delete it once parity is confirmed?"
+      ];
+    }
+
+  static p_win_sync_playbook_1() {
+      return [
+        "**Day-to-day syncing requires zero terminal commands.** Both your Mac (`http://10.0.0.226:8080`) and Windows (`http://127.0.0.1:8080`) run Luno v3.8.0 with SSH (`karmatics`) and two-way Port 8080 peer discovery already wired up. Use Luno's built-in **🔄 Git Sync** dialog (or the **HomeSetup Chapter 6** Fleet Sync bar) to move work back and forth in 1 click.",
+        "**How parity works:** whenever you finish editing on either machine, push from Luno so GitHub holds the latest commit and Luno signals the peer over Port 8080 to pull. When switching to the other machine after sleep or reboot, tap **Pull All** once inside Luno before editing. Note that **Pull All** only updates folders that already exist locally—a brand-new project created on the Mac needs **Checkpoint & Deploy** on the Mac first (which auto-creates the GitHub repo), followed by a first-time pull/clone on Windows."
+      ];
+    }
+
+  static sidebar_win_sync_playbook() {
+      return [
+        "Zero-Command-Line Daily Sync Routine:\n" +
+        "• **1. Bookmarks to use:** Open **`http://127.0.0.1:8080`** on Windows (avoid `localhost:8080` in scripts due to IPv6) and **`http://10.0.0.226:8080`** on the Mac.\n" +
+        "• **2. Finishing work on Machine A (Mac or Windows):** In Luno, open **🔄 Git Sync** -> click **Sync Everything / Push & Signal Peer** (or in `HomeSetup` Ch. 6 click **🌐 Sync Mac ➔ Peer (1-Tap)**). This commits modified repos, pushes via SSH (`karmatics`), and tells the other Luno node over Port 8080 to pull.\n" +
+        "• **3. Single-project publish:** Use Luno's **📸 Checkpoint & Deploy** button to commit + push + update GitHub Pages for just the active project.\n" +
+        "• **4. Waking up on Machine B:** If Machine B was asleep or off when Machine A pushed, open Luno on Machine B -> **🔄 Git Sync** -> **⬇️ Pull All** (or **⬇️ Pull All (Local)** in Ch. 6) before making new edits.\n" +
+        "• **5. Bringing over a brand-new Mac project (like `Skateboard`):** First click **📸 Checkpoint & Deploy** on the Mac (Mac Luno auto-creates the GitHub repo via `git-credential-fill`), then pull/clone it onto Windows via Luno (`/api/git/pull?project=<Name>`) and reload Luno (`Ctrl+R`) so it appears in the dropdown.\n" +
+        "• **Mac-only apps not yet on GitHub (as of Dec 15, 2026):** `21` non-Git Luno apps (`PianoMidiController`, `WordPrediction`, `SvgFontMaker`, `Blah`, `ModernHome`, `NewModernHome`, `SVGDuck`, `DNABases`, `PageBorderSvg`, `ElfHouse`, `Ergoman`, `FallingWater`, `FourDFun`, `Hypercube`, `TrainSet`, `Trippy`, `Truck`, `LegoPuzzle`, `CurriculumExample`, `AlphaChannelMagic`, `BirdHumanClades`) plus `7` local-only `.git` folders (`DrawingApp`, `Es6Converter`, `Penrose`, `SvgStudio`, `TriBlob`, `aardvarkBookmarklet`, `assets`).\n\n" +
+        "Emergency-Only Command Line (rare):\n" +
+        "• **If Windows rebooted and Luno isn't running:** run `node C:\\Users\\rob\\source\\LunoProjects\\Luno\\server.js` in PowerShell, then open `http://127.0.0.1:8080`.\n" +
+        "• **If a merge conflict ever blocks Luno Pull:** try Luno's built-in conflict resolver first; only open a shell for `git rebase --abort` / `git status` if Git gets wedged.\n" +
+        "• **Never push via `gh` CLI on Windows:** `gh` is logged into `RecursiveSelfImprovement` over HTTPS; Luno and all clones use SSH (`karmatics`)."
       ];
     }
 }
