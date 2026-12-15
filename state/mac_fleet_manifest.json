@@ -1,0 +1,689 @@
+{
+  "generatedAt": "2026-12-15T03:15:07.936Z",
+  "host": "mac-mini-rob.local",
+  "platform": "darwin",
+  "webRoot": "/Users/rob/source/LunoProjects",
+  "note": "Remote URLs have credentials stripped. Used to generate the Windows clone/bootstrap script.",
+  "repos": [
+    {
+      "name": "AardvarkExtension",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/AardvarkExtension.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "AardvarkPlaylist",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/AardvarkPlaylist.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 13,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "AlphabetGame",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/AlphabetGame.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Basic3D",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Basic3D.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 3,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "BasicsWithDialogBox",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/BasicsWithDialogBox.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "BookmarkletWorkshop",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/BookmarkletWorkshop.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "BulbAndButton",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/BulbAndButton.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Bunny",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Bunny.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Bunny3d",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Bunny3d.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 4,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "CadPlan",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/CadPlan.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Calculator",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Calculator.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "ChristmasTree",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/ChristmasTree.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 1,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "ChristmasTree copy",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/ChristmasTree.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": true,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Comments",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Comments.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Community",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Community.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "CyberSteamPunk",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/CyberSteamPunk.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "DictationExperiment",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/DictationExperiment.git",
+      "ahead": 1,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "DictationLab",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/DictationLab.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "DirectionalNeuronGeometry",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/DirectionalNeuronGeometry.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "DjController",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/DjController.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 2,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "DrawingApp",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/DrawingApp.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "EconomicsOfAutomation",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/EconomicsOfAutomation.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Es6Converter",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Es6Converter.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "ExplainCalculus",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/ExplainCalculus.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "ExplainRiemann",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/ExplainRiemann.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "FindTheDifferenceCheater",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/FindTheDifferenceCheater.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Fireplace",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/Fireplace.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "GameTheoryStory",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/GameTheoryStory.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 3,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Gears",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/Gears.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "HoloStand",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/HoloStand.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "HomeSetup",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/HomeSetup.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 6,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "House",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/House.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 7,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "JackOLantern",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/JackOLantern.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "JobsAndAI",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/JobsAndAI.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "LegoDetective",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/LegoDetective.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Library",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Library.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 33,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "LiveContact",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/LiveContact.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Luno",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Luno.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 2,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "LunoExtension",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/LunoExtension.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "MathStorm",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/MathStorm.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Opus",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Opus.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "OrganicTree",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/OrganicTree.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Penrose",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Penrose.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Piano3D",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/Piano3D.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 3,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "PleasureAndPain",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/PleasureAndPain.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Portal",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Portal.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "QuoraToys",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/QuoraToys.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "RunOnServerTools",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/RunOnServerTools.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "StarterTemplate",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/StarterTemplate.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 2,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "SvgStudio",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/SvgStudio.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "TaxChart",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/TaxChart.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "TouchController",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/TouchController.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "TriBlob",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/TriBlob.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 1,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "ValuationOfAccudraw",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/ValuationOfAccudraw.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Vectorizer",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/Vectorizer.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Voting",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/Voting.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "Workshop",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/Workshop.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 2,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "WorkshopAssets",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/WorkshopAssets.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 1,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "aardvarkBookmarklet",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/aardvarkBookmarklet.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "accuCad",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/accuCad.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 2,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "accudraw",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/accudraw.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "assets",
+      "branch": "No",
+      "remote": "",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 9,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "guessTheNoteGame",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/guessTheNoteGame.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "human",
+      "branch": "main",
+      "remote": "https://github.com/karmatics/human.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "pianorolls",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/pianorolls.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "situation",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/situation.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 15,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "squircle",
+      "branch": "main",
+      "remote": "git@github.com:karmatics/squircle.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    },
+    {
+      "name": "teacup",
+      "branch": "main",
+      "remote": "git@github.com:Lunocracy/teacup.git",
+      "ahead": 0,
+      "behind": 0,
+      "dirty": 0,
+      "nameMismatch": false,
+      "credentialWasInRemote": false
+    }
+  ]
+}

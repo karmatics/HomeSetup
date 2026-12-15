@@ -11,108 +11,108 @@ class HomeSetup {
     }
 
   async run(env) {
-          if (this.rootElement) {
-            this.destroy();
-          }
+    if (this.rootElement) {
+      this.destroy();
+    }
 
-          if (!env || !env.container) {
-            throw new Error('[HomeSetup] run() requires an environment object with a valid container.');
-          }
+    if (!env || !env.container) {
+      throw new Error('[HomeSetup] run() requires an environment object with a valid container.');
+    }
 
-          if (typeof DomBasics !== 'undefined' && typeof DomBasics.run === 'function') {
-            DomBasics.run();
-          }
+    if (typeof DomBasics !== 'undefined' && typeof DomBasics.run === 'function') {
+      DomBasics.run();
+    }
 
-          this.env = env;
-          this.rootElement = env.container;
+    this.env = env;
+    this.rootElement = env.container;
 
-          globalThis._homeSetupInstance = this;
-          globalThis._cadPlanInstance = this;
+    globalThis._homeSetupInstance = this;
+    globalThis._cadPlanInstance = this;
 
-          document.documentElement.style.overflowY = 'auto';
-          document.body.style.overflowY = 'auto';
+    document.documentElement.style.overflowY = 'auto';
+    document.body.style.overflowY = 'auto';
 
-          this.rootElement.style.overflowX = 'hidden';
-          this.rootElement.style.overflowY = 'visible';
-          this.rootElement.style.height = 'auto';
-          this.rootElement.style.minHeight = '100vh';
-          this.rootElement.style.boxSizing = 'border-box';
-          this.rootElement.style.marginLeft = '0px';
-          this.rootElement.style.width = '100%';
+    this.rootElement.style.overflowX = 'hidden';
+    this.rootElement.style.overflowY = 'visible';
+    this.rootElement.style.height = 'auto';
+    this.rootElement.style.minHeight = '100vh';
+    this.rootElement.style.boxSizing = 'border-box';
+    this.rootElement.style.marginLeft = '0px';
+    this.rootElement.style.width = '100%';
 
-          if (typeof KeyCommandHandler !== 'undefined' && typeof KeyCommandHandler.setPaused === 'function') {
-            KeyCommandHandler.setPaused(true);
-          }
+    if (typeof KeyCommandHandler !== 'undefined' && typeof KeyCommandHandler.setPaused === 'function') {
+      KeyCommandHandler.setPaused(true);
+    }
 
-          const pages = [
-            { id: 'topology', title: '0. Hardware Topology & Fleet Matrix', docClass: () => globalThis.HomeTopologyContent },
-            { id: 'network', title: '1. Local Network & Connection Mesh', docClass: () => globalThis.HomeNetworkContent },
-            { id: 'storage', title: '2. Shared Storage & Portable Drive', docClass: () => globalThis.HomeStorageContent },
-            { id: 'nodes', title: '3. Machine Workspaces & Luno Nodes', docClass: () => globalThis.HomeNodesContent },
-            { id: 'orchestration', title: '4. Cross-Wire LLM Orchestration', docClass: () => globalThis.HomeOrchestrationContent },
-            { id: 'secrets', title: '5. Credentials & Safe Key Storage', docClass: () => globalThis.HomeSecretsContent },
-            { id: 'handoff', title: '6. Thread Continuity & Active Handoff Ledger', docClass: () => globalThis.HomeHandoffContent },
-            { id: 'dictation', title: '7. Dictation Architecture & Audio Reconnaissance', docClass: () => globalThis.HomeDictationContent }
-          ];
-          this._pages = pages;
+    const pages = [
+      { id: 'topology', title: '0. Hardware Topology & Fleet Matrix', docClass: () => globalThis.HomeTopologyContent },
+      { id: 'network', title: '1. Local Network & Connection Mesh', docClass: () => globalThis.HomeNetworkContent },
+      { id: 'storage', title: '2. Shared Storage & Portable Drive', docClass: () => globalThis.HomeStorageContent },
+      { id: 'nodes', title: '3. Machine Workspaces & Luno Nodes', docClass: () => globalThis.HomeNodesContent },
+      { id: 'orchestration', title: '4. Cross-Wire LLM Orchestration', docClass: () => globalThis.HomeOrchestrationContent },
+      { id: 'secrets', title: '5. Credentials & Safe Key Storage', docClass: () => globalThis.HomeSecretsContent },
+      { id: 'handoff', title: '6. Thread Continuity & Active Handoff Ledger', docClass: () => globalThis.HomeHandoffContent },
+      { id: 'dictation', title: '7. Dictation Architecture & Audio Reconnaissance', docClass: () => globalThis.HomeDictationContent },
+      { id: 'windows', title: '8. Windows Node Bring-Up & Fleet Parity', docClass: () => globalThis.HomeWindowsContent }
+    ];
+    this._pages = pages;
 
-          this.reader = new DocumentReader({
-            container: env.container,
-            brandTitle: 'Home Infrastructure & Fleet Setup',
-            brandIcon: '🖥️',
-            dossierId: 'HomeSetup',
-            pages: pages,
-            itemNotes: globalThis.CadPlanItemNotes || null,
-            itemNotesClass: globalThis.CadPlanItemNotes || null,
-            editorClass: globalThis.CadPlanDocumentEditor || null
-          });
+    this.reader = new DocumentReader({
+      container: env.container,
+      brandTitle: 'Home Infrastructure & Fleet Setup',
+      brandIcon: '🖥️',
+      dossierId: 'HomeSetup',
+      pages: pages,
+      itemNotes: globalThis.CadPlanItemNotes || null,
+      itemNotesClass: globalThis.CadPlanItemNotes || null,
+      editorClass: globalThis.CadPlanDocumentEditor || null
+    });
 
-          this.activePageId = this.reader.currentPageId || 'topology';
+    this.activePageId = this.reader.currentPageId || 'topology';
 
-          const origSwitchPage = this.reader.switchPage.bind(this.reader);
-          this.reader.switchPage = (pageId, updateUrl = true) => {
-            origSwitchPage(pageId, updateUrl);
-            this._syncSidebarActiveState(pageId);
-          };
+    const origSwitchPage = this.reader.switchPage.bind(this.reader);
+    this.reader.switchPage = (pageId, updateUrl = true) => {
+      origSwitchPage(pageId, updateUrl);
+      this._syncSidebarActiveState(pageId);
+    };
 
-          await this.reader.init();
+    await this.reader.init();
 
-          if (typeof CadPlanAardvark !== 'undefined') {
-            this.aardvark = new CadPlanAardvark({
-              container: this.rootElement,
-              dossierId: 'HomeSetup',
-              itemNotes: globalThis.CadPlanItemNotes || null,
-              documentReader: this.reader
-            });
-            this.aardvark.init();
-            if (this.reader) {
-              this.reader.aardvark = this.aardvark;
-            }
-          }
+    if (typeof CadPlanAardvark !== 'undefined') {
+      this.aardvark = new CadPlanAardvark({
+        container: this.rootElement,
+        dossierId: 'HomeSetup',
+        itemNotes: globalThis.CadPlanItemNotes || null,
+        documentReader: this.reader
+      });
+      this.aardvark.init();
+      if (this.reader) {
+        this.reader.aardvark = this.aardvark;
+      }
+    }
 
-          if (typeof SidePanel !== 'undefined') {
-            this.sidePanel = new SidePanel('left', 320, null);
-            this.reader.options.sidePanel = this.sidePanel;
-            this._buildSidePanelNavigation(pages);
-            this._syncSidebarActiveState(this.reader.currentPageId);
-            if (window.innerWidth >= 860) {
-              this.sidePanel.open();
-            }
-          }
+    if (typeof SidePanel !== 'undefined') {
+      this.sidePanel = new SidePanel('left', 320, null);
+      this.reader.options.sidePanel = this.sidePanel;
+      this._buildSidePanelNavigation(pages);
+      this._syncSidebarActiveState(this.reader.currentPageId);
+      if (window.innerWidth >= 860) {
+        this.sidePanel.open();
+      }
+    }
 
-          if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.subscribe === 'function') {
-            this._unsubNotes = CadPlanItemNotes.subscribe(() => {
-              if (this.sidePanel && this._pages) {
-                this._buildSidePanelNavigation(this._pages);
-                this._syncSidebarActiveState(this.activePageId);
-              }
-            });
-          }
-
-          this._setupHeaderToggleButton();
-          return this;
+    if (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.subscribe === 'function') {
+      this._unsubNotes = CadPlanItemNotes.subscribe(() => {
+        if (this.sidePanel && this._pages) {
+          this._buildSidePanelNavigation(this._pages);
+          this._syncSidebarActiveState(this.activePageId);
         }
+      });
+    }
 
+    this._setupHeaderToggleButton();
+    return this;
+  }
   _buildSidePanelNavigation(pages) {
     if (!this.sidePanel) return;
     globalThis._homeSetupInstance = this;

@@ -1,7 +1,7 @@
 {
   "name": "HomeSetup",
-  "version": "2.5.0",
-  "description": "Personal Infrastructure Topology: Linux Host, Mac, Windows Workstation, Mobile Nodes, Portable Shared Storage, Luno Cross-Machine Orchestration, and Thread Continuity Ledger",
+  "version": "2.6.0",
+  "description": "Personal Infrastructure Topology: Linux Host, Mac, Windows Workstation, Mobile Nodes, Portable Shared Storage, Luno Cross-Machine Orchestration, Thread Continuity Ledger, and Windows Node Bring-Up",
   "type": "luno-web-app",
   "mainClass": "HomeSetup",
   "entrypoint": {
@@ -22,6 +22,7 @@
     "js/HomeDictationContent.js",
     "js/HomeDictationDocsData.js",
     "js/HomeDictationStudioComponent.js",
+    "js/HomeWindowsContent.js",
     "js/CadPromptBundlerDialog.js",
     "js/CadPlanNotesManager.js",
     "HomeSetup.js",
@@ -50,6 +51,14 @@
       "js/HomeSummaries.js",
       "luno.json"
     ],
+    "windows-bringup": [
+      "js/HomeWindowsContent.js",
+      "windows/windows-survey.ps1",
+      "js/HomeHandoffComponent.js",
+      "js/HomeSummaries.js",
+      "HomeSetup.js",
+      "luno.json"
+    ],
     "fleet-infrastructure": [
       "js/HomeTopologyContent.js",
       "js/HomeNetworkContent.js",
@@ -60,6 +69,7 @@
       "js/HomeDictationContent.js",
       "js/HomeDictationDocsData.js",
       "js/HomeDictationStudioComponent.js",
+      "js/HomeWindowsContent.js",
       "luno.json"
     ],
     "full-dossier": [
@@ -76,9 +86,11 @@
       "js/HomeDictationContent.js",
       "js/HomeDictationDocsData.js",
       "js/HomeDictationStudioComponent.js",
+      "js/HomeWindowsContent.js",
       "js/HomeSummaries.js",
       "js/CadPromptBundlerDialog.js",
       "js/CadPlanNotesManager.js",
+      "windows/windows-survey.ps1",
       "luno.json"
     ],
     "summaries-only": [

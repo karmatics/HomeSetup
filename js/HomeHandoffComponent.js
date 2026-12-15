@@ -33,11 +33,11 @@ class HomeHandoffComponent {
   }
 
   static getHandoffMarkdown() {
-      const curPeer = (typeof LunoDeployEngine !== 'undefined') ? LunoDeployEngine.getPeerHost() : '10.0.0.245';
-      return `# 🏛️ ROB BROWN'S LIVING SPECIFICATION OPUS: MASTER HANDOFF & RESUME DIRECTIVE
+    const curPeer = (typeof LunoDeployEngine !== 'undefined') ? LunoDeployEngine.getPeerHost() : '10.0.0.245';
+    return `# 🏛️ ROB BROWN'S LIVING SPECIFICATION OPUS: MASTER HANDOFF & RESUME DIRECTIVE
   **Generated:** ${new Date().toISOString()} • **Author & Inventor:** Rob Brown
-  **Target Host:** Apple Silicon Mac Workstation (/Users/rob/source/LunoProjects/)
-  **Remote Peer Node:** Ubuntu Linux Laptop (@ ${curPeer}:8080, /home/rob/source/LunoProjects/)
+  **Primary Host:** Apple Silicon Mac Mini (/Users/rob/source/LunoProjects/)
+  **Peers:** Ubuntu Linux Laptop (@ ${curPeer}:8080, /home/rob/source/LunoProjects/, not in use right now) • Windows laptop (being brought up to full peer status)
   **Universal Standard:** Port 8080 ONLY • Luno v3.8.0
   **GitHub Organization:** karmatics (SSH Key: id_ed25519 Authenticated + .nojekyll Pages)
 
@@ -50,18 +50,20 @@ class HomeHandoffComponent {
 
   ---
 
-  ## 2. ACTIVE WORK IN PROGRESS (NOV 17, 2026 — SEE \`HomeSetup\` CH. 6)
-  - **What Just Landed (Unverified in Browser Yet):** Zero-copy \`Comments\` integration via \`Library/LunoLoader.js\` + persistent \`MockServerAPI\`; inline-expanding \`Comments\` + \`Comments Hub\` in \`Library/DocumentReader.js\`; \`Library/PartialDocumentEngine.js\` (4-level Doc→Chapter→Section→Block slicing); and \`Portal\` v2.0 in-place SPA + Composed Page view.
-  - **Next Major Project:** **Universal Hover-Anywhere Inline Comments** — make subtle hover \`💬\` indicators + inline \`Comments\` work automatically on *any* element (titles, headings, images, captions, Portal front page, and all sibling docs) via shared \`Library/\` JS.
-  - **First Step for Incoming AI:** Dispatch a \`RUN: SERVER\` scan across ALL \`LunoProjects/*\` directories to syntax-check the 11 newly modified files, discover every documentation app (including those not yet linked in \`Portal\`), check for stale duplicate \`Comments\`/\`Notes\` files, and systematically test/fix every app.
+  ## 2. ACTIVE WORK IN PROGRESS (DEC 14, 2026 — SEE \`HomeSetup\` CH. 8)
+  - **Project: Windows Node Bring-Up & Fleet Parity.** Goal: make the Windows laptop a full Luno peer of the Mac Mini (own Node.js server on Port 8080, own clone of every repo, synced through GitHub), so everything doable on the Mac is doable on Windows.
+  - **Where to resume:** Read \`HomeSetup/js/HomeWindowsContent.js\` (Chapter 8). Its phase checklist, session log and recon findings are the single source of truth; continue at the first unchecked item and update that chapter at the end of every step.
+  - **Six-step plan:** (1) Register & recon, (2) Windows toolchain + GitHub SSH auth, (3) clean Mac push + clone every repo, (4) run Luno on Windows and fix any Windows path/shell issues, (5) fleet mesh + sync round trip, (6) parity audit & doc updates.
+  - **Earlier work still open (Nov–Dec 2026):** live-browser verification of Universal Hover-Anywhere Inline Comments, Portal Wonderland polish, accuCad modularization (see Chapter 6).
 
   ---
 
   ## 3. INSTRUCTIONS FOR THE AI ASSISTANT
-  1. **Lean Startup Rule:** Read \`HomeSetup/js/HomeHandoffContent.js\` (Chapter 6 WIP Ledger) and use \`RUN: SERVER\` to inspect sibling directories instead of guessing.
+  1. **Lean Startup Rule:** Read \`HomeSetup/js/HomeWindowsContent.js\` (Chapter 8) first, then \`HomeSetup/js/HomeHandoffContent.js\` (Chapter 6), and use \`RUN: SERVER\` to inspect sibling directories instead of guessing.
   2. **Write into the Document:** Reflect technical updates directly into source files using surgical HTML containers (\`<script data-file="..." data-method="..." data-action="patch">\`).
-  3. **Maintain Note Resolution:** Keep \`HomeSetup\` Chapter 6 updated as each sibling app is tested and verified.`;
-    }
+  3. **Maintain the Ledger:** Keep the Chapter 8 checklist, session log and findings current as each step is completed and verified.
+  4. **Zero-Leak Security:** Never put tokens, passwords or private keys in the document, prompts or Git remotes (Chapter 5).`;
+  }
   static copyHandoffPrompt() {
     const md = HomeHandoffComponent.getHandoffMarkdown();
     navigator.clipboard.writeText(md).then(() => {
