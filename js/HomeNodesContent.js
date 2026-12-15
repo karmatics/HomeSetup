@@ -54,15 +54,16 @@ class HomeNodesContent {
     }
 
   static sidebar_path_directory() {
-        return [
-          "Luno Root Paths & Deployment Architecture:\n" +
-          "• Mac Mini Root: `/Users/rob/source/LunoProjects/` (Luno at `.../Luno`)\n" +
-          "• Ubuntu ZBook Root: `/home/rob/source/LunoProjects/` (Luno at `.../Luno`)\n" +
-          "• Gitignored Local Config: `Luno/.luno-local.json` & `Luno/.luno-peers.json`\n" +
-          "• 1-Tap Pages Deployment: Commits changes, pushes to `origin/<branch>`, and verifies push success before marking clean.\n" +
-          "• Supabase Data Layer: Secure cloud database storing public comments and living spec threads."
-        ];
-      }
+      return [
+        "Luno Root Paths & Deployment Architecture:\n" +
+        "• Mac Mini Root: `/Users/rob/source/LunoProjects/` (Luno at `.../Luno`)\n" +
+        "• Windows Root: `C:\\Users\\rob\\source\\LunoProjects\\` (Luno at `...\\Luno`, local browser `http://127.0.0.1:8080`)\n" +
+        "• Ubuntu ZBook Root: `/home/rob/source/LunoProjects/` (Luno at `.../Luno`)\n" +
+        "• Gitignored Local Config: `Luno/.luno-local.json` & `Luno/.luno-peers.json`\n" +
+        "• 1-Tap Pages Deployment: Commits changes, pushes to `origin/<branch>`, and verifies push success before marking clean.\n" +
+        "• Supabase Data Layer: Secure cloud database storing public comments and living spec threads."
+      ];
+    }
   static p_nodes_roles_1() {
     return [
       "**Linux Workstation Role:** Best suited for high-concurrency Node.js tasks, continuous background runners, database experiments, and server-side compilation."
@@ -70,21 +71,20 @@ class HomeNodesContent {
   }
 
   static p_nodes_roles_2() {
-    return [
-      "**Mac Role:** Best for Safari web testing, iOS/macOS compilation, and design-heavy workflows. **Windows Role:** Best for gaming, DirectX graphics pipelines, Windows-only engineering tools, and secondary display monitors."
-    ];
-  }
+      return [
+        "**Mac Role:** Living room dual-monitor hub, Safari web testing, iOS/macOS builds, and **ScreenFlow** screencasting/video production. **Windows Role:** Full Luno peer node (`LAPTOP-PE807GEK`) synced across all GitHub repos, plus Windows-only engineering/CAD desktop tools and secondary desk workstation."
+      ];
+    }
 
   static sidebar_workload_matrix() {
-    return [
-      "Fleet Workload Matrix:\n" +
-      "• Linux Host: Server hub, code generation testbench, continuous development.\n" +
-      "• Mac: Cross-browser verification, mobile device syncing, portable work.\n" +
-      "• Windows: CAD/BIM desktop tools, GPU render passes, PC hardware testing.\n" +
-      "• Phones: Mobile testing, two-handed gesture controller, instant QR scan testbeds."
-    ];
-  }
-
+      return [
+        "Fleet Workload Matrix:\n" +
+        "• Mac Mini: Dual-monitor primary desk, ScreenFlow video editing, Safari verification.\n" +
+        "• Windows (`LAPTOP-PE807GEK`): Full Luno Port 8080 peer, GitHub SSH sync, Windows CAD/BIM & Chrome testing.\n" +
+        "• Linux (`rob-HP-ZBook-15-G6`, standby): Portable battery demo rig, Node.js server benchmarks.\n" +
+        "• Phones: Mobile testing, two-handed gesture controller, voice dictation & couch review."
+      ];
+    }
   static p_nodes_decoupling_1() {
       return [
         "**Separating Public `Luno` from Personal `HomeSetup`:** `Luno` is meant to be a clean, general-purpose workspace that anyone can clone and run on their own machine or GitHub account—not an app hardwired to Rob's home LAN IPs (`10.0.0.226`, `10.0.0.247`) or personal repository names.",

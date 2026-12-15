@@ -43,13 +43,14 @@ class HomeNetworkContent {
     }
 
   static p_net_mesh_1() {
-        return [
-          "All devices communicate through native Luno services standardized exclusively on **Port 8080** over local LAN and authenticated Git protocols:",
-          "1. **Mac Workstation (`mac-mini-rob.local` / `10.0.0.226:8080`):** Running Luno on Apple Silicon at `/Users/rob/source/LunoProjects/`, serving sibling projects live over HTTP.",
-          "2. **Ubuntu Laptop (`rob-HP-ZBook-15-G6` / `10.0.0.247:8080` via DHCP):** Hosts the portable Luno development server at `/home/rob/source/LunoProjects/Luno/server.js`, background task runner queue, and synchronized Git workspace.",
-          "3. **Dynamic LAN Subnet Discovery (Zero Hardcoding):** Machines do not bake static IPs into `Luno` core. When router DHCP moves the Linux box from `10.0.0.245` to `10.0.0.247`, `/api/peer/discover` scans the active `/24` subnet on Port 8080 and caches live peers in gitignored `Luno/.luno-peers.json`."
-        ];
-      }
+      return [
+        "All devices communicate through native Luno services standardized exclusively on **Port 8080** over local LAN and authenticated Git protocols:",
+        "1. **Mac Workstation (`mac-mini-rob.local` / `10.0.0.226:8080`):** Running Luno on Apple Silicon at `/Users/rob/source/LunoProjects/`, serving sibling projects live over HTTP.",
+        "2. **Windows Laptop (`LAPTOP-PE807GEK` / `10.0.0.246:8080`):** Running Luno on Windows 10 Home (`v24.14.1`) at `C:\\Users\\rob\\source\\LunoProjects\\Luno`, with Wi-Fi set to `Private`, inbound rule `LunoPort8080`, and SSH (`id_ed25519`) as `karmatics`. Note: PowerShell scripts should target `127.0.0.1:8080` rather than `localhost:8080` because Windows tries IPv6 `::1` first while Luno binds IPv4 `0.0.0.0`.",
+        "3. **Ubuntu Laptop (`rob-HP-ZBook-15-G6` / `10.0.0.247:8080` via DHCP • currently standby):** Hosts the portable Luno development server at `/home/rob/source/LunoProjects/Luno/server.js`.",
+        "4. **Dynamic LAN Subnet Discovery (Zero Hardcoding):** Machines do not bake static IPs into `Luno` core. `/api/peer/discover` scans the active `/24` subnet on Port 8080 and caches live peers in gitignored `Luno/.luno-peers.json`."
+      ];
+    }
   static p_net_mesh_2() {
     return [
       "Because every machine has a known LAN hostname or static IP reservation on your local router, automation scripts can ping, check service availability, or push data buffers between endpoints deterministically."
@@ -57,15 +58,16 @@ class HomeNetworkContent {
   }
 
   static sidebar_network_ports() {
-        return [
-          "Local Fleet Network Port Directory:\n" +
-          "• Port 8080: Universal Luno Workspace Standard (Mac Mini & Ubuntu HP ZBook)\n" +
-          "• Ubuntu Host: `rob-HP-ZBook-15-G6.local` (latest observed DHCP IP: `10.0.0.247:8080`)\n" +
-          "• Mac Mini Host: `mac-mini-rob.local` (latest observed DHCP IP: `10.0.0.226:8080`)\n" +
-          "• Dynamic Discovery: `/api/peer/discover` scans active `/24` LAN subnet on Port 8080\n" +
-          "• GitHub Auth on Linux: Ed25519 SSH authenticated as `karmatics`; HTTPS remotes auto-upgrade/fallback to SSH when pushing without a PAT"
-        ];
-      }
+      return [
+        "Local Fleet Network Port Directory:\n" +
+        "• Port 8080: Universal Luno Workspace Standard (Mac Mini, Windows, & Ubuntu)\n" +
+        "• Mac Mini Host: `mac-mini-rob.local` (observed IP: `10.0.0.226:8080`)\n" +
+        "• Windows Host: `LAPTOP-PE807GEK` (observed IP: `10.0.0.246:8080`, Wi-Fi `Private`, firewall `LunoPort8080`)\n" +
+        "• Ubuntu Host: `rob-HP-ZBook-15-G6.local` (observed DHCP IP: `10.0.0.247:8080`, standby)\n" +
+        "• Dynamic Discovery: `/api/peer/discover` scans active `/24` LAN subnet on Port 8080\n" +
+        "• GitHub Auth: Ed25519 SSH authenticated as `karmatics` on Mac, Windows, and Linux"
+      ];
+    }
   static p_net_ssh_1() {
     return [
       "**Key-Based SSH Connectivity:** Between the Linux host, Mac, and Windows machine, passwordless public-key authentication is configured using Ed25519 or RSA keys. This allows Node.js runner scripts on the Linux box to execute remote commands seamlessly—such as telling the Mac to run a build or telling Windows to verify an executable—without manual password prompts."

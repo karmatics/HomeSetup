@@ -36,28 +36,28 @@ class HomeTopologyContent {
     }
 
   static p_topo_intro_1() {
-    return [
-      "This document records the exact physical and network architecture of my home workstation fleet. The machines are not identical clones—each has distinct physical constraints, battery health, and specialized software dependencies.",
-      "The setup currently centers around four physical compute points plus two mobile phones: the **Ubuntu Linux laptop** (portable workhorse and live demo rig), the **Mac Mini workstation** (living room, connected to the big dual monitors, holding ScreenFlow and primary Git pushes), the **Windows laptop** (dead battery, tethered 24/7 to the HP charger hub), and **two smartphones** (where Luno was originally developed, serving as primary dictation and review decks)."
-    ];
-  }
+      return [
+        "This document records the exact physical and network architecture of my home workstation fleet. The machines are not identical clones—each has distinct physical constraints, battery health, and specialized software dependencies.",
+        "The active fleet centers around the **Mac Mini workstation** (living room, connected to the big dual monitors, holding ScreenFlow and primary Git repositories), the **Windows 10 laptop** (`LAPTOP-PE807GEK`, dead battery / tethered 24/7 to the HP charger hub, upgraded Dec 15, 2026 to a **full Luno Port 8080 peer** with 59 synced repos), the **Ubuntu Linux laptop** (`rob-HP-ZBook-15-G6`, portable workhorse and live demo rig, currently on standby), and **two smartphones** (where Luno was originally developed, serving as primary dictation and review decks)."
+      ];
+    }
 
   static p_topo_intro_2() {
-          return [
-            "Our fleet synchronization audit (`HomeSetup/state/linux_diag_report.json` and `HomeSetup/state/peers.json`) confirms the local repository layout on both primary development hosts: `/Users/rob/source/LunoProjects/` on the Mac Mini (`mac-mini-rob.local`) and `/home/rob/source/LunoProjects/` on the Ubuntu Linux laptop (`rob-HP-ZBook-15-G6`, Node.js `v22.23.4`, currently assigned `10.0.0.247` via router DHCP after previously holding `10.0.0.245`).",
-            "Because router DHCP leases shift IPs (`10.0.0.245` → `10.0.0.247`), **Luno itself must remain machine-agnostic**: personal IPs, hostnames, and repo lists belong in gitignored local config (`Luno/.luno-local.json`, `Luno/.luno-peers.json`, and `localStorage`) and are documented here in `HomeSetup` rather than burned into Luno's core source code."
-          ];
-        }
-  static sidebar_fleet_roles() {
-    return [
-      "Physical Fleet Breakdown:\n" +
-      "• 1. Ubuntu Laptop (Portable Workhorse & Demo Rig): Old work laptop wiped clean of Windows with Ubuntu installed; great battery life, ideal for traveling and live offline demos, and a strong candidate to drive the living room big monitors.\n" +
-      "• 2. Mac Mini Workstation (Living Room): Primary Apple Silicon host wired to the big monitors; sole legacy dependency is ScreenFlow for video editing; holds primary Git pushes.\n" +
-      "• 3. Windows Laptop (Deskbound): Dead battery (dies immediately if unplugged); shares the large HP hub/dock charger from the Linux laptop; permanently tethered.\n" +
-      "• 4. Two Phones (Phone 1 & Phone 2): Luno was conceived and developed first on a phone; used for couch/bed review, one-handed navigation, and voice dictation notes."
-    ];
-  }
+      return [
+        "Our fleet synchronization ledger confirms the local repository layout across all three desktop peers: `/Users/rob/source/LunoProjects/` on the Mac Mini (`mac-mini-rob.local`, `10.0.0.226`), `C:\\Users\\rob\\source\\LunoProjects\\` on the Windows laptop (`LAPTOP-PE807GEK`, `10.0.0.246`), and `/home/rob/source/LunoProjects/` on the Ubuntu Linux laptop (`rob-HP-ZBook-15-G6`, `10.0.0.247`).",
+        "Because router DHCP leases shift IPs (`10.0.0.245` → `10.0.0.247`), **Luno itself must remain machine-agnostic**: personal IPs, hostnames, and repo lists belong in gitignored local config (`Luno/.luno-local.json`, `Luno/.luno-peers.json`, and `localStorage`) and are documented here in `HomeSetup` rather than burned into Luno's core source code."
+      ];
+    }
 
+  static sidebar_fleet_roles() {
+      return [
+        "Physical Fleet Breakdown:\n" +
+        "• 1. Mac Mini Workstation (Living Room): Primary Apple Silicon host wired to the big monitors (`10.0.0.226:8080`); sole legacy dependency is ScreenFlow for video editing.\n" +
+        "• 2. Windows 10 Laptop (Full Deskbound Peer): `LAPTOP-PE807GEK` (`10.0.0.246:8080`), dead battery (must stay plugged into the HP charger hub), running Node `v24.14.1` and Luno `v3.8.0` with full two-way GitHub SSH parity.\n" +
+        "• 3. Ubuntu Laptop (Portable Workhorse & Demo Rig • Standby): `rob-HP-ZBook-15-G6` (`10.0.0.247:8080`), healthy battery life, ideal for traveling and live offline demos.\n" +
+        "• 4. Two Phones (Phone 1 & Phone 2): Luno was conceived and developed first on a phone; used for couch/bed review, one-handed navigation, and voice dictation notes."
+      ];
+    }
   static p_topo_linux_1() {
       return [
         "**Ubuntu Laptop (`rob-HP-ZBook-15-G6` — Portable Workhorse & Demo Rig):** An HP ZBook 15 G6 laptop wiped clean of Windows and running Ubuntu with Node.js `v22.23.4`, healthy battery life, SSH GitHub authentication (`karmatics` via `~/.ssh/id_ed25519`), and workspace root `/home/rob/source/LunoProjects`.",
@@ -70,12 +70,12 @@ class HomeTopologyContent {
       "The single major application holding me to macOS is **ScreenFlow** for screencasting and video production. Aside from ScreenFlow, my entire toolchain (Luno, Three.js, WebGL, Node.js, and living documentation) runs identically on both Mac and Linux."
     ];
   }
+
   static p_topo_win_1() {
       return [
-        "**Windows Laptop (Tethered Rig):** This machine was my only laptop before getting the Ubuntu machine, but its battery is completely shot—it must remain plugged in 24/7 to avoid immediate shutdown. It relies on the large HP hub/dock charger from the Linux laptop (the only compatible charger I have). It stays parked on the desk for Windows-only tasks and legacy checks."
+        "**Windows Laptop (`LAPTOP-PE807GEK` — Full Tethered Peer):** Previously my only laptop before getting the Ubuntu machine, its battery is completely shot so it remains plugged in 24/7 via the shared HP charger hub. As of December 15, 2026, it runs a complete peer installation of Luno Workspace (`v3.8.0` on Node `v24.14.1` at `C:\\Users\\rob\\source\\LunoProjects\\Luno`), Git `2.28.0` (`core.autocrlf=input`, `core.longpaths=true`), and `id_ed25519` SSH authentication for `karmatics`, synced two-way with the Mac Mini over Port `8080` and GitHub."
       ];
     }
-
   static sidebar_mobile_deck() {
       return [
         "Mobile-First Dictation Workflow:\n" +

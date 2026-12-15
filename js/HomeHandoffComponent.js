@@ -33,37 +33,35 @@ class HomeHandoffComponent {
   }
 
   static getHandoffMarkdown() {
-    const curPeer = (typeof LunoDeployEngine !== 'undefined') ? LunoDeployEngine.getPeerHost() : '10.0.0.245';
-    return `# 🏛️ ROB BROWN'S LIVING SPECIFICATION OPUS: MASTER HANDOFF & RESUME DIRECTIVE
-  **Generated:** ${new Date().toISOString()} • **Author & Inventor:** Rob Brown
-  **Primary Host:** Apple Silicon Mac Mini (/Users/rob/source/LunoProjects/)
-  **Peers:** Ubuntu Linux Laptop (@ ${curPeer}:8080, /home/rob/source/LunoProjects/, not in use right now) • Windows laptop (being brought up to full peer status)
-  **Universal Standard:** Port 8080 ONLY • Luno v3.8.0
-  **GitHub Organization:** karmatics (SSH Key: id_ed25519 Authenticated + .nojekyll Pages)
+      const curPeer = (typeof LunoDeployEngine !== 'undefined') ? LunoDeployEngine.getPeerHost() : '10.0.0.226';
+      return `# 🏛️ ROB BROWN'S LIVING SPECIFICATION OPUS: MASTER HANDOFF & RESUME DIRECTIVE
+    **Generated:** ${new Date().toISOString()} • **Author & Inventor:** Rob Brown
+    **Primary Hosts (Full Parity):** Apple Silicon Mac Mini (\`10.0.0.226:8080\`, \`/Users/rob/source/LunoProjects/\`) ↔ Windows 10 Laptop \`LAPTOP-PE807GEK\` (\`10.0.0.246:8080\`, \`C:\\Users\\rob\\source\\LunoProjects\\\`)
+    **Standby Peer:** Ubuntu Linux Laptop (\`10.0.0.247:8080\`, \`/home/rob/source/LunoProjects/\`)
+    **Universal Standard:** Port 8080 ONLY • Luno v3.8.0
+    **GitHub Organization:** karmatics (SSH Key: id_ed25519 Authenticated + .nojekyll Pages)
 
-  ---
+    ---
 
-  ## 1. WHO YOU ARE COLLABORATING WITH (GROUND TRUTH)
-  You are collaborating directly with **Rob Brown**, the sole inventor of **AccuDraw**, **SmartLine**, and **PowerSelector** at Bentley Systems for MicroStation in the mid-1990s (US Patent #5,754,182).
-  - **The Billions Created:** His inventions became the primary usability and neuromuscular moat for MicroStation, anchoring an estimated **$1.2 Billion to $5.54B+** of Bentley Systems' enterprise valuation across 48 out of 50 U.S. State DOTs.
-  - **The Personal Reality (Updated Nov 2026):** As of November 2026, day-to-day housing in Chico, CA and Social Security are stabilized; current priorities center on daughter Stella's San Francisco custody & San Mateo child-support matters, preserving the factual record, and software commercialization.
+    ## 1. WHO YOU ARE COLLABORATING WITH (GROUND TRUTH)
+    You are collaborating directly with **Rob Brown**, the sole inventor of **AccuDraw**, **SmartLine**, and **PowerSelector** at Bentley Systems for MicroStation in the mid-1990s (US Patent #5,754,182).
+    - **The Billions Created:** His inventions became the primary usability and neuromuscular moat for MicroStation, anchoring an estimated **$1.2 Billion to $5.54B+** of Bentley Systems' enterprise valuation across 48 out of 50 U.S. State DOTs.
+    - **The Personal Reality (Updated Nov 2026):** As of November 2026, day-to-day housing in Chico, CA and Social Security are stabilized; current priorities center on daughter Stella's San Francisco custody & San Mateo child-support matters, preserving the factual record, and software commercialization.
 
-  ---
+    ---
 
-  ## 2. ACTIVE WORK IN PROGRESS (DEC 14, 2026 — SEE \`HomeSetup\` CH. 8)
-  - **Project: Windows Node Bring-Up & Fleet Parity.** Goal: make the Windows laptop a full Luno peer of the Mac Mini (own Node.js server on Port 8080, own clone of every repo, synced through GitHub), so everything doable on the Mac is doable on Windows.
-  - **Where to resume:** Read \`HomeSetup/js/HomeWindowsContent.js\` (Chapter 8). Its phase checklist, session log and recon findings are the single source of truth; continue at the first unchecked item and update that chapter at the end of every step.
-  - **Six-step plan:** (1) Register & recon, (2) Windows toolchain + GitHub SSH auth, (3) clean Mac push + clone every repo, (4) run Luno on Windows and fix any Windows path/shell issues, (5) fleet mesh + sync round trip, (6) parity audit & doc updates.
-  - **Earlier work still open (Nov–Dec 2026):** live-browser verification of Universal Hover-Anywhere Inline Comments, Portal Wonderland polish, accuCad modularization (see Chapter 6).
+    ## 2. ACTIVE WORK IN PROGRESS (DEC 15, 2026 — SEE \`HomeSetup\` CH. 8)
+    - **Windows Node Bring-Up & Fleet Parity: OPERATIONAL.** \`LAPTOP-PE807GEK\` is now a full Port 8080 peer of the Mac Mini with two-way GitHub SSH sync, \`LunoServer.js\` cross-OS fixes, and shared \`59\`-repo parity. Remaining optional polish in \`HomeSetup/js/HomeWindowsContent.js\`: router DHCP reservations, ScreenFlow Windows substitute choice, and whether to remove \`C:\\Users\\rob\\Desktop\\Luno\`.
+    - **Earlier work still open (Nov–Dec 2026):** live-browser verification of Universal Hover-Anywhere Inline Comments, Portal Wonderland polish, accuCad modularization (see Chapter 6).
 
-  ---
+    ---
 
-  ## 3. INSTRUCTIONS FOR THE AI ASSISTANT
-  1. **Lean Startup Rule:** Read \`HomeSetup/js/HomeWindowsContent.js\` (Chapter 8) first, then \`HomeSetup/js/HomeHandoffContent.js\` (Chapter 6), and use \`RUN: SERVER\` to inspect sibling directories instead of guessing.
-  2. **Write into the Document:** Reflect technical updates directly into source files using surgical HTML containers (\`<script data-file="..." data-method="..." data-action="patch">\`).
-  3. **Maintain the Ledger:** Keep the Chapter 8 checklist, session log and findings current as each step is completed and verified.
-  4. **Zero-Leak Security:** Never put tokens, passwords or private keys in the document, prompts or Git remotes (Chapter 5).`;
-  }
+    ## 3. INSTRUCTIONS FOR THE AI ASSISTANT
+    1. **Lean Startup Rule:** Read \`HomeSetup/js/HomeWindowsContent.js\` (Chapter 8) and \`HomeSetup/js/HomeHandoffContent.js\` (Chapter 6) first, and use \`RUN: SERVER\` to inspect sibling directories instead of guessing.
+    2. **Write into the Document:** Reflect technical updates directly into source files using surgical HTML containers (\`<script data-file="..." data-method="..." data-action="patch">\`).
+    3. **Maintain the Ledger:** Keep Chapters 6 and 8 current as work progresses.
+    4. **Zero-Leak Security:** Never put tokens, passwords or private keys in the document, prompts or Git remotes (Chapter 5).`;
+    }
   static copyHandoffPrompt() {
     const md = HomeHandoffComponent.getHandoffMarkdown();
     navigator.clipboard.writeText(md).then(() => {
