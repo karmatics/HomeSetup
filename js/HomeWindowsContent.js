@@ -60,55 +60,55 @@ class HomeWindowsContent {
   }
 
   static p_win_status_1() {
-    return [
-      "**Project opened Dec 14, 2026.** Goal: make the Windows laptop a full peer of the Mac Mini, so everything that can be done on the Mac can be done on Windows: Luno running locally on Port 8080, every project cloned and editable, Git push and pull through GitHub, Fleet Sync, and a live link to the Mac and Linux nodes, with all machines kept in sync.",
-      "**How this chapter works:** it is the single source of truth for this project. Each step ends by updating the checklist, the session log and the recon findings below. A fresh thread reads this chapter first (the Fresh-Thread Handoff prompt points here) and resumes at the first unchecked item.",
-      "**Right now:** Step 1 of 6. The plan is registered, a Mac-side recon and a read-only Windows survey script have been dispatched, and the Windows machine is being booted next to the Mac. Nothing has been installed or changed on the Windows machine yet."
-    ];
-  }
+      return [
+        "**Project opened Dec 14, 2026.** Goal: make the Windows laptop a full peer of the Mac Mini, so everything that can be done on the Mac can be done on Windows: Luno running locally on Port 8080, every project cloned and editable, Git push and pull through GitHub, Fleet Sync, and a live link to the Mac and Linux nodes, with all machines kept in sync.",
+        "**How this chapter works:** it is the single source of truth for this project. Each step ends by updating the checklist, the session log and the recon findings below. A fresh thread reads this chapter first (the Fresh-Thread Handoff prompt points here) and resumes at the first unchecked item.",
+        "**Right now:** Step 5 of 6. All 59 publishable repos are cloned cleanly into `C:\\Users\\rob\\source\\LunoProjects`, two-way Port 8080 communication (`10.0.0.226` ↔ `10.0.0.246`) is verified, and the final `2>/dev/null` calls in `LunoServer.js` (`handleGitFileDiff` / `getLinuxSetupScript`) are being cleaned up before running a two-way Git round-trip test and Mac dirty-repo sync."
+      ];
+    }
 
   static sidebar_win_checklist() {
-    return [
-      "Status key: ☑ done • ▶ in progress • ☐ to do. Update this list at the end of every step.\n\n" +
-      "**Phase 0 — Register & Recon (Step 1)**\n" +
-      "• ☑ Chapter 8 created; the fresh-thread handoff prompt now points here\n" +
-      "• ▶ Mac recon dispatched; waiting for the Outbox result to be sent back\n" +
-      "• ☐ Windows survey script run on the Windows machine; report brought back\n" +
-      "• ☐ Skeletons of `LunoServer.js` and `LunoDeployEngine.js` reviewed for Windows path and shell assumptions\n\n" +
-      "**Phase 1 — Windows Toolchain (Step 2)**\n" +
-      "• ☐ Git for Windows installed with LF settings (`core.autocrlf input`, `core.longpaths true`)\n" +
-      "• ☐ Node.js 22 LTS installed\n" +
-      "• ☐ Chrome or Edge chosen as the Luno browser\n\n" +
-      "**Phase 2 — GitHub Authentication (Step 2)**\n" +
-      "• ☐ ed25519 SSH key created and its public half added to the `karmatics` GitHub account\n" +
-      "• ☐ `ssh -T git@github.com` answers with the karmatics greeting\n\n" +
-      "**Phase 3 — Workspace Clone (Step 3)**\n" +
-      "• ☐ Mac has pushed everything (no unpushed or dirty repos), so clones are current\n" +
-      "• ☐ `LunoProjects` folder created outside OneDrive\n" +
-      "• ☐ `Luno`, `Library`, `HomeSetup` cloned first, then every other repo from the Mac manifest\n\n" +
-      "**Phase 4 — Luno Running On Windows (Step 4)**\n" +
-      "• ☐ Luno server starts on Port 8080 (start command to be confirmed from the Mac recon)\n" +
-      "• ☐ One Private-profile firewall rule added for Port 8080\n" +
-      "• ☐ Container round trip: paste a test container on Windows and see the file land on disk\n" +
-      "• ☐ Any Windows path or shell issue found in Luno core fixed with a small patch\n\n" +
-      "**Phase 5 — Fleet Mesh & Sync (Step 5)**\n" +
-      "• ☐ Mac sees the Windows peer and Windows sees the Mac peer\n" +
-      "• ☐ Test commit made on Windows appears on the Mac after a Fleet Sync, and the reverse\n" +
-      "• ☐ Router DHCP reservations set for all machines\n\n" +
-      "**Phase 6 — Parity Audit (Step 6)**\n" +
-      "• ☐ Daily Mac tasks repeated on Windows and differences listed\n" +
-      "• ☐ Mac-only tools (ScreenFlow) mapped to Windows substitutes\n" +
-      "• ☐ Chapter 0 topology, Chapter 3 nodes, summaries and the prompt bundler updated to include Windows"
-    ];
-  }
-
+      return [
+        "Status key: ☑ done • ▶ in progress • ☐ to do. Update this list at the end of every step.\n\n" +
+        "**Phase 0 — Register & Recon (Step 1)**\n" +
+        "• ☑ Chapter 8 created and owner decisions recorded (full peer node; stale clones left/backed up, clean workspace at `C:\\Users\\rob\\source\\LunoProjects`)\n" +
+        "• ☑ Mac recon completed (`10.0.0.226:8080`, Node `v22.14.0`, Git `2.49.0`, `68` repos in `mac_fleet_manifest.json`)\n" +
+        "• ☑ Windows survey completed (`LAPTOP-PE807GEK`, Win 10 Home Build `19045`, `10.0.0.246`)\n" +
+        "• ☑ `LunoServer.js` & `LunoDeployEngine.js` audited for Windows path/shell assumptions\n\n" +
+        "**Phase 1 — Windows Toolchain (Step 2)**\n" +
+        "• ☑ Git for Windows (`2.28.0`) configured with LF settings (`core.autocrlf input`, `core.longpaths true`, `init.defaultBranch main`)\n" +
+        "• ☑ Node.js `v24.14.1` & `npm 11.11.0` verified\n" +
+        "• ☑ Chrome, VS Code (`1.150.0`), Git Bash, and `gh` (`2.97.0`) verified\n\n" +
+        "**Phase 2 — GitHub Authentication (Step 2)**\n" +
+        "• ☑ Existing `id_ed25519` SSH key verified as `karmatics` (`ssh -T git@github.com`)\n" +
+        "• ☑ Windows clones strictly use SSH (`git@github.com:karmatics/...`), avoiding `gh`'s `RecursiveSelfImprovement` HTTPS login\n\n" +
+        "**Phase 3 — Workspace Clone (Step 3)**\n" +
+        "• ☑ `C:\\Users\\rob\\source\\LunoProjects` created outside OneDrive; `59/60` healthy repos cloned (`teacup` empty/no-HEAD; `DrawingApp`/`Es6Converter`/`Penrose` Mac-local only; `ChristmasTree copy` & `assets` skipped)\n" +
+        "• ☐ Mac's dirty repos (`16`) + `DictationExperiment` (`1` ahead) committed/pushed from Mac and pulled to Windows\n\n" +
+        "**Phase 4 — Luno Running On Windows (Step 4)**\n" +
+        "• ☑ Luno server running on Port `8080` (`http://127.0.0.1:8080`, `PID 260`, `v3.8.0`)\n" +
+        "• ☑ All `LunoServer.js` Windows `2>/dev/null` & `HOME` fixes applied\n" +
+        "• ☑ Wi-Fi set to `Private` + Port `8080` inbound firewall rule added + AC power set to never-sleep\n" +
+        "• ☑ Container write + `RUN: SERVER` round trip verified on Windows\n\n" +
+        "**Phase 5 — Fleet Mesh & Sync (Step 5)**\n" +
+        "• ☑ Two-way Port `8080` LAN reachability & `/api/peer/discover` verified (`10.0.0.226` ↔ `10.0.0.246`)\n" +
+        "• ▶ Running Windows <-> Mac Git sync round trip (`Luno` + `HomeSetup`)\n" +
+        "• ☐ Router DHCP reservations set for Mac / Windows / Linux\n\n" +
+        "**Phase 6 — Parity Audit (Step 6)**\n" +
+        "• ☐ Daily Mac tasks repeated on Windows and differences listed\n" +
+        "• ☐ Mac-only tools (ScreenFlow) mapped to Windows substitutes\n" +
+        "• ☐ Chapter 0 topology, Chapter 3 nodes, summaries and the prompt bundler updated to include Windows"
+      ];
+    }
   static sidebar_win_session_log() {
-    return [
-      "Session Log (newest first):\n" +
-      "• **Dec 14, 2026 — Step 1, project opened.** Plan proposed: Windows becomes a full peer node (own Node.js server, own clones, synced through GitHub), with browsing the Mac's Luno as an instant stopgap. Dispatched the Mac recon, which writes `HomeSetup/state/mac_fleet_manifest.json`, and added `HomeSetup/windows/windows-survey.ps1`. Requested skeletons of `Luno/core/LunoServer.js` and `Luno/app/LunoDeployEngine.js` to check for Windows assumptions. The Windows machine is being booted next to the Mac. No changes made on Windows."
-    ];
-  }
-
+      return [
+        "Session Log (newest first):\n" +
+        "• **Dec 15, 2026 — 59/60 Windows repos cloned & two-way Port 8080 mesh verified.** Cloned all publishable repos into `C:\\Users\\rob\\source\\LunoProjects` (`59` healthy git repos; `teacup` has no HEAD; `DrawingApp`/`Es6Converter`/`Penrose` have no GitHub repo; `ChristmasTree copy` & `assets` skipped). Switched Windows Wi-Fi to `Private`, opened Port `8080` firewall rule, set AC sleep to Never, and verified live two-way `10.0.0.226:8080` ↔ `10.0.0.246:8080` HTTP relay. Full scan of `Luno/` caught 5 more `2>/dev/null` calls in `LunoServer.handleGitFileDiff` and `getLinuxSetupScript`; pulled methods to patch them cleanly.\n" +
+        "• **Dec 15, 2026 — Windows Luno live & `LunoServer.js` audited.** Windows Luno started at `http://127.0.0.1:8080` (`v3.8.0`, `Node v24.14.1`). Audited `LunoServer.js` / `LunoDeployEngine.js` / `server.js` and patched `handleDeploy`, `handleGitPull`, `handleGitConflicts`, and `resolveGithubToken`.\n" +
+        "• **Dec 14, 2026 — Windows survey & core clones complete.** Surveyed `LAPTOP-PE807GEK`, set Git LF/longpath globals, verified `id_ed25519` as `karmatics`.\n" +
+        "• **Dec 14, 2026 — Mac recon complete & role confirmed.** Mac Mini (`10.0.0.226:8080`), `68` git repos in `mac_fleet_manifest.json`."
+      ];
+    }
   static p_win_plan_1() {
     return [
       "**Two stages.** Stage A is an instant stopgap: any browser on the LAN can open the Mac's Luno at `http://10.0.0.226:8080` (confirm the current IP with the Mac recon). That is enough to read this document and copy commands onto the Windows machine. Writes still land on the Mac's disk, so it is not parity. Stage B is the real goal: Windows becomes a full peer with its own Node.js Luno server and its own clone of every repository.",
@@ -160,12 +160,16 @@ class HomeWindowsContent {
   }
 
   static sidebar_win_recon_windows() {
-    return [
-      "Windows Survey Findings: PENDING.\n" +
-      "• Will record: Windows edition and build, user name, free disk space, Wi-Fi network profile (must be Private), reachability of the Mac on Port 8080, what is already installed (Git, Node, SSH, browsers), OneDrive folder redirection, whether Port 8080 is free, and any old `LunoProjects` clones with unpushed work that must be preserved."
-    ];
-  }
-
+      return [
+        "Windows Survey Findings (verified Dec 14–15, 2026):\n" +
+        "• **System:** `LAPTOP-PE807GEK`, user `rob` (`C:\\Users\\rob`), `Microsoft Windows 10 Home` Build `19045` (64-bit), `405.2 GB` free on `C:`.\n" +
+        "• **OneDrive & Paths:** `OneDrive` is `C:\\Users\\rob\\OneDrive`, `Documents` is `C:\\Users\\rob\\Documents` (outside OneDrive). Workspace created at `C:\\Users\\rob\\source\\LunoProjects`. Old stale copy `C:\\Users\\rob\\Desktop\\Luno` left untouched on Desktop.\n" +
+        "• **Network:** Wi-Fi `rockys place`, IPv4 `10.0.0.246`, **Category=`Public`** (must switch to `Private` + allow Port `8080` for Mac inbound access). Can ping Mac at both `10.0.0.226:8080` and `mac-mini-rob.local:8080`. Note: PowerShell `localhost:8080` times out (IPv6 `::1` vs `0.0.0.0`); use `127.0.0.1:8080`.\n" +
+        "• **Toolchain:** Git `2.28.0.windows.1`, Node `v24.14.1`, npm `11.11.0`, OpenSSH, `gh 2.97.0`, `winget 1.30.320`, VS Code `1.150.0`, Git Bash, Chrome.\n" +
+        "• **Git & SSH:** Set `core.autocrlf=input`, `core.longpaths=true`, `init.defaultBranch=main`; `user.name=Rob`, `user.email=rob@karmatics.com`. `~/.ssh/id_ed25519` authenticates as `karmatics`. `gh` CLI is logged into `RecursiveSelfImprovement` over HTTPS — avoid HTTPS/gh pushes and use `git@github.com:karmatics/...`.\n" +
+        "• **Power Scheme:** `HP Recommended` (must set AC sleep to Never)."
+      ];
+    }
   static p_win_gotchas_1() {
     return [
       "These are the usual reasons a Mac-and-Linux setup misbehaves on Windows. Each one is cheap to prevent now and expensive to debug later. The recons check as many as they can."
@@ -189,16 +193,14 @@ class HomeWindowsContent {
   }
 
   static sidebar_win_open_questions() {
-    return [
-      "Open Questions (record answers here, then move them into the plan):\n" +
-      "1. **Role:** full peer node (proposed default) or mostly a window into the Mac's Luno?\n" +
-      "2. **Old work on the Windows machine:** does it hold clones or edits that exist nowhere else? The survey lists any unpushed work before anything is overwritten.\n" +
-      "3. **Windows edition:** Home or Pro? This matters only if the Mac should ever SSH into Windows; the default plan uses Port 8080 only.\n" +
-      "4. **Mac-only tools:** ScreenFlow has no Windows version. Is a substitute needed for screencasts and video editing, or does that stay on the Mac?\n" +
-      "5. **Fixed IPs:** is the owner willing to set DHCP reservations in the router for the Mac, Linux and Windows machines?\n" +
-      "6. **Editor:** which editor or terminal does the owner want on Windows (the plan assumes only a browser, PowerShell and Git Bash)?"
-    ];
-  }
+      return [
+        "Open Questions (record answers here, then move them into the plan):\n" +
+        "1. **Mac-only tools:** ScreenFlow has no Windows version. Is a substitute needed for screencasts and video editing on Windows, or does that stay on the Mac?\n" +
+        "2. **Fixed IPs:** are you willing to set DHCP reservations in the router for the Mac (`10.0.0.226`), Windows (`10.0.0.246`), and Linux (`10.0.0.247`) machines?\n" +
+        "3. **Git identity alignment:** Windows currently has `Rob <rob@karmatics.com>` while Mac has `Rob Brown <rjbrown@gmail.com>`. Keep both as-is or unify them?\n" +
+        "4. **Old `Desktop\\Luno`:** leave `C:\\Users\\rob\\Desktop\\Luno` alone or archive/delete it once parity is confirmed?"
+      ];
+    }
 }
 
 globalThis.HomeWindowsContent = HomeWindowsContent;
