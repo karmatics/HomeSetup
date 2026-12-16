@@ -214,24 +214,26 @@ class HomeWindowsContent {
 
   static p_win_sync_playbook_1() {
       return [
-        "**Day-to-day syncing requires zero terminal commands.** Both your Mac (`http://10.0.0.226:8080`) and Windows (`http://127.0.0.1:8080`) run Luno v3.8.0 with SSH (`karmatics`) and two-way Port 8080 peer discovery already wired up. Use Luno's built-in **🔄 Git Sync** dialog (or the **HomeSetup Chapter 6** Fleet Sync bar) to move work back and forth in 1 click.",
-        "**How parity works:** whenever you finish editing on either machine, push from Luno so GitHub holds the latest commit and Luno signals the peer over Port 8080 to pull. When switching to the other machine after sleep or reboot, tap **Pull All** once inside Luno before editing. Note that **Pull All** only updates folders that already exist locally—a brand-new project created on the Mac needs **Checkpoint & Deploy** on the Mac first (which auto-creates the GitHub repo), followed by a first-time pull/clone on Windows."
+        "**Two clicks total—zero command line.** When moving from Mac to PC (or PC back to Mac), you do one click before leaving the first machine, and one click when you sit down at the second machine. Both GitHub and GitHub Pages stay up to date automatically.",
+        "**Step 1 (Before bed on Mac, or leaving either machine):** *(Only if you created a brand-new folder that has never been on GitHub yet, click **Checkpoint & Deploy** on that new app once.)* Then open **🔄 Git Sync** in Luno and click **🚀 1-Tap Push + Notify Peer**. This commits all edited repos, pushes every repo + GitHub Pages site to GitHub, and auto-updates the other machine if it happens to be awake.",
+        "**Step 2 (Sitting down on PC the next morning, or switching back):** Open Luno (`http://127.0.0.1:8080` on Windows, `http://localhost:8080` on Mac), open **🔄 Git Sync**, and click **⬇️ Pull All (Catch Up)**. It pulls every repo from GitHub and automatically clones any brand-new repos from your peer if the peer is awake (reload the tab with `Ctrl+R` / `Cmd+R` if a brand-new project was cloned so it shows up in the dropdown)."
       ];
     }
 
   static sidebar_win_sync_playbook() {
       return [
-        "Zero-Command-Line Daily Sync Routine:\n" +
-        "• **1. Bookmarks to use:** Open **`http://127.0.0.1:8080`** on Windows (avoid `localhost:8080` in scripts due to IPv6) and **`http://10.0.0.226:8080`** on the Mac.\n" +
-        "• **2. Finishing work on Machine A (Mac or Windows):** In Luno, open **🔄 Git Sync** -> click **Sync Everything / Push & Signal Peer** (or in `HomeSetup` Ch. 6 click **🌐 Sync Mac ➔ Peer (1-Tap)**). This commits modified repos, pushes via SSH (`karmatics`), and tells the other Luno node over Port 8080 to pull.\n" +
-        "• **3. Single-project publish:** Use Luno's **📸 Checkpoint & Deploy** button to commit + push + update GitHub Pages for just the active project.\n" +
-        "• **4. Waking up on Machine B:** If Machine B was asleep or off when Machine A pushed, open Luno on Machine B -> **🔄 Git Sync** -> **⬇️ Pull All** (or **⬇️ Pull All (Local)** in Ch. 6) before making new edits.\n" +
-        "• **5. Bringing over a brand-new Mac project (like `Skateboard`):** First click **📸 Checkpoint & Deploy** on the Mac (Mac Luno auto-creates the GitHub repo via `git-credential-fill`), then pull/clone it onto Windows via Luno (`/api/git/pull?project=<Name>`) and reload Luno (`Ctrl+R`) so it appears in the dropdown.\n" +
-        "• **Mac-only apps not yet on GitHub (as of Dec 15, 2026):** `21` non-Git Luno apps (`PianoMidiController`, `WordPrediction`, `SvgFontMaker`, `Blah`, `ModernHome`, `NewModernHome`, `SVGDuck`, `DNABases`, `PageBorderSvg`, `ElfHouse`, `Ergoman`, `FallingWater`, `FourDFun`, `Hypercube`, `TrainSet`, `Trippy`, `Truck`, `LegoPuzzle`, `CurriculumExample`, `AlphaChannelMagic`, `BirdHumanClades`) plus `7` local-only `.git` folders (`DrawingApp`, `Es6Converter`, `Penrose`, `SvgStudio`, `TriBlob`, `aardvarkBookmarklet`, `assets`).\n\n" +
-        "Emergency-Only Command Line (rare):\n" +
-        "• **If Windows rebooted and Luno isn't running:** run `node C:\\Users\\rob\\source\\LunoProjects\\Luno\\server.js` in PowerShell, then open `http://127.0.0.1:8080`.\n" +
-        "• **If a merge conflict ever blocks Luno Pull:** try Luno's built-in conflict resolver first; only open a shell for `git rebase --abort` / `git status` if Git gets wedged.\n" +
-        "• **Never push via `gh` CLI on Windows:** `gh` is logged into `RecursiveSelfImprovement` over HTTPS; Luno and all clones use SSH (`karmatics`)."
+        "The Exact 2-Step Bedtime / Morning Routine:\n" +
+        "• **STEP 1 — Last thing before leaving Mac (or PC):**\n" +
+        "  1. If you created a brand-new app folder that has never been deployed yet, select it and click **📸 Checkpoint & Deploy** once so GitHub + Pages exist for it.\n" +
+        "  2. Open **🔄 Git Sync** -> click **🚀 1-Tap Push + Notify Peer**. Every modified repo and GitHub Pages site is now pushed.\n" +
+        "• **STEP 2 — First thing when sitting down on PC (or back on Mac):**\n" +
+        "  1. Open Luno (`http://127.0.0.1:8080` on Windows, `http://localhost:8080` on Mac) -> open **🔄 Git Sync** -> click **⬇️ Pull All (Catch Up)**.\n" +
+        "  2. If any brand-new repos were auto-cloned from your peer, reload the tab so they appear in the project dropdown.\n\n" +
+        "Emergency-Only / Server Restart Commands:\n" +
+        "• **Start Luno on Mac:** `cd /Users/rob/source/LunoProjects/Luno && node server.js`\n" +
+        "• **Start Luno on Windows:** `cd C:\\Users\\rob\\source\\LunoProjects\\Luno && node server.js` (then open `http://127.0.0.1:8080`)\n" +
+        "• **Brand-new repos when peer is asleep:** Auto-cloning new folders checks the live peer over Port 8080; keep the Mac awake during Step 2 if you deployed brand-new projects the night before (or click `🔍 Scan LAN Peers` once if IPs changed).\n" +
+        "• **Never push via `gh` CLI on Windows:** `gh` is logged into `RecursiveSelfImprovement`; Luno uses SSH (`karmatics`) automatically."
       ];
     }
 }
